@@ -26,12 +26,20 @@ jobs:
           fi
       - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
       - run: mkdir -p www && cp notes-app.html www/index.html
+      - name: Show build number inside the app
+        run: |
+          sed -i "s/var APP_VERSION=\"2.0.0\"/var APP_VERSION=\"2.0.0 build ${{ github.run_number }}\"/" www/index.html
+          grep -n "var APP_VERSION" www/index.html
       - run: npm install
       - run: npx cap add android
-      - run: sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+      - name: Raise versionCode every build
+        run: |
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          grep -n "versionCode" android/app/build.gradle
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk notes-build-${{ github.run_number }}.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: notes-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: notes-apk-${{ github.run_number }}
+          path: notes-build-${{ github.run_number }}.apk
