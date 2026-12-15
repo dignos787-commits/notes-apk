@@ -38,7 +38,11 @@ jobs:
           grep -n "versionCode" android/app/build.gradle
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk notes-build-${{ github.run_number }}.apk
+      - name: Sign with our own key and show the key fingerprint
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out notes-build-${{ github.run_number }}.apk android/app/build/outputs/apk/debug/app-debug.apk
+          $BT/apksigner verify --print-certs notes-build-${{ github.run_number }}.apk
       - uses: actions/upload-artifact@v4
         with:
           name: notes-apk-${{ github.run_number }}
