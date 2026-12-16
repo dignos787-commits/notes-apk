@@ -34,18 +34,18 @@
   --sh-sm:0 1px 2px rgba(16,32,56,.04),0 6px 18px rgba(16,32,56,.06);
   --sh-md:0 2px 6px rgba(16,32,56,.05),0 14px 34px rgba(16,32,56,.09);
   --sh-lg:0 4px 14px rgba(16,32,56,.07),0 30px 70px rgba(16,32,56,.18);
-  --g-red:linear-gradient(158deg,#ffe8e2,#fff4ef);
-  --g-yellow:linear-gradient(158deg,#fff2da,#fffaea);
-  --g-green:linear-gradient(158deg,#e3f4e8,#f1faef);
-  --g-blue:linear-gradient(158deg,#e5eefd,#f3f8ff);
-  --g-purple:linear-gradient(158deg,#eee8fb,#f8f3fd);
-  --g-pink:linear-gradient(158deg,#ffe7ef,#fff3f7);
-  --t-red:linear-gradient(160deg,rgba(255,136,110,.22),rgba(255,136,110,.07));
-  --t-yellow:linear-gradient(160deg,rgba(238,186,72,.26),rgba(238,186,72,.08));
-  --t-green:linear-gradient(160deg,rgba(92,186,128,.22),rgba(92,186,128,.07));
-  --t-blue:linear-gradient(160deg,rgba(92,142,228,.22),rgba(92,142,228,.07));
-  --t-purple:linear-gradient(160deg,rgba(148,114,222,.21),rgba(148,114,222,.07));
-  --t-pink:linear-gradient(160deg,rgba(230,120,162,.21),rgba(230,120,162,.07));
+  --g-red:linear-gradient(158deg,#ffd6c9,#ffe6dc);
+  --g-yellow:linear-gradient(158deg,#ffe7bf,#fff2d8);
+  --g-green:linear-gradient(158deg,#cdecd8,#e4f6e9);
+  --g-blue:linear-gradient(158deg,#d2e2fb,#e8f1fe);
+  --g-purple:linear-gradient(158deg,#ded1f7,#efe7fc);
+  --g-pink:linear-gradient(158deg,#ffd3e2,#ffe6ef);
+  --t-red:linear-gradient(160deg,rgba(255,120,92,.42),rgba(255,120,92,.15));
+  --t-yellow:linear-gradient(160deg,rgba(232,176,58,.42),rgba(232,176,58,.16));
+  --t-green:linear-gradient(160deg,rgba(80,178,118,.40),rgba(80,178,118,.14));
+  --t-blue:linear-gradient(160deg,rgba(82,134,226,.40),rgba(82,134,226,.14));
+  --t-purple:linear-gradient(160deg,rgba(140,106,220,.38),rgba(140,106,220,.13));
+  --t-pink:linear-gradient(160deg,rgba(226,110,156,.38),rgba(226,110,156,.13));
   --chip:rgba(255,255,255,.72);
   --chip-fg:#3a4a5f;
   color-scheme:light;
@@ -253,7 +253,7 @@ h2{
 .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:2px auto 14px;flex:0 0 4px}
 #t{
   position:relative;border:0;outline:0;background:transparent;color:var(--fg);
-  font-size:22px;font-weight:660;letter-spacing:-.022em;padding:2px 0 6px;width:100%;
+  font-size:22px;font-weight:660;letter-spacing:-.022em;padding:2px 92px 6px 0;width:100%;
 }
 #t::placeholder{color:var(--faint);font-weight:600}
 #b{
@@ -284,7 +284,7 @@ h2{
 .btn:active{transform:scale(.97)}
 .btn.on{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
 .sp{flex:1}
-#ok{background:var(--ink);color:var(--ink-fg);border-color:transparent;padding:11px 20px;font-weight:640}
+#ok{position:absolute;top:11px;right:14px;z-index:4;background:var(--ink);color:var(--ink-fg);border-color:transparent;padding:9px 16px;border-radius:999px;font-weight:640;box-shadow:var(--sh-sm)}
 #dl{color:#c0523f}
 :root[data-theme="dark"] #dl{color:#f0907a}
 :root[data-theme="dark"] .ca button{opacity:.62}
@@ -336,28 +336,35 @@ h2{
 .path::-webkit-scrollbar{display:none}
 .path button{flex:0 0 auto;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:560;padding:7px 9px;border-radius:11px}
 .path button.here{color:var(--fg);font-weight:650;background:var(--accent-soft)}
+#nf{margin-left:auto}
 .path i{font-style:normal;color:var(--faint);font-size:13px;flex:0 0 auto}
 #nf{flex:0 0 40px;width:40px;height:40px;border-radius:14px;border:1px solid var(--card-brd);background:var(--card);color:var(--accent);box-shadow:var(--sh-sm);display:flex;align-items:center;justify-content:center;padding:0}
 #nf svg{width:19px;height:19px}
 #nf:active{transform:scale(.94)}
 h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fgrid{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:4px}
-@media(min-width:420px){.fgrid{grid-template-columns:1fr 1fr}}
-.fcard{display:flex;align-items:center;gap:11px;padding:10px 6px 10px 11px;border-radius:19px;background:var(--card);border:1px solid var(--card-brd);box-shadow:var(--sh-sm);cursor:pointer;color:var(--fg);min-width:0;transition:transform .18s cubic-bezier(.22,.61,.36,1)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:10px;margin:2px 0 18px}
+.fcard{--fh:210;--fc:hsl(var(--fh) 50% 35%);--fcbg:hsl(var(--fh) 50% 40% / .17);position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 9px;border-radius:17px;background:var(--card);border:1px solid var(--card-brd);box-shadow:var(--sh-sm);cursor:pointer;color:var(--fg);min-width:0;text-align:center;transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .2s ease}
 .fcard:active{transform:scale(.985)}
-.fico{width:40px;height:40px;flex:0 0 40px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent)}
-.fico svg{width:21px;height:21px}
-.fmeta{flex:1;min-width:0}
-.fname{font-size:14px;font-weight:650;letter-spacing:-.014em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fsub{font-size:11px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fcard .ca{margin:0;flex:0 0 auto}
-#fv,#pk{position:fixed;inset:0;z-index:28;display:none;background:rgba(12,20,32,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#fv.on,#pk.on{display:flex;align-items:center;justify-content:center;padding:22px;animation:fade .2s ease}
+.fcard::after{content:"";position:absolute;inset:0;border-radius:17px;background:var(--fcbg);pointer-events:none}
+.fcard>*{position:relative;z-index:1}
+:root[data-theme="dark"] .fcard{--fc:hsl(var(--fh) 60% 70%);--fcbg:hsl(var(--fh) 60% 62% / .18)}
+.fico{width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:hsl(var(--fh) 52% 44% / .22);color:var(--fc)}
+.fico svg{width:18px;height:18px}
+.fmeta{width:100%;min-width:0}
+.fname{font-size:11.5px;font-weight:640;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsub{font-size:9.5px;color:var(--faint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmore{position:absolute;top:2px;right:2px;z-index:2;width:22px;height:22px;border:0;background:transparent;color:var(--faint);display:flex;align-items:center;justify-content:center;padding:0;opacity:.8}
+.fmore svg{width:14px;height:14px}
+
+#fv,#pk,#fa{position:fixed;inset:0;z-index:28;display:none;background:rgba(12,20,32,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#fv.on,#pk.on,#fa.on{display:flex;align-items:center;justify-content:center;padding:22px;animation:fade .2s ease}
 .dlg{position:relative;width:100%;max-width:344px;max-height:78vh;display:flex;flex-direction:column;background:var(--bg-top);border:1px solid var(--card-brd);border-radius:28px;padding:20px 18px 16px;box-shadow:var(--sh-lg);animation:pop .3s cubic-bezier(.22,.61,.36,1)}
 :root[data-theme="dark"] .dlg{background:#101823}
 .dlg h3{margin:0 0 12px;font-size:16px;font-weight:660;letter-spacing:-.02em}
 #fn{width:100%;height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:15.5px;outline:0}
 #fn:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#fadel{color:#c0523f}
+:root[data-theme="dark"] #fadel{color:#f0907a}
 .dact{display:flex;gap:8px;margin-top:14px}
 .dact .btn{flex:1;justify-content:center}
 #fsave{background:var(--ink);color:var(--ink-fg);border-color:transparent;font-weight:640}
@@ -438,6 +445,7 @@ try{
 </div></div>
 <div id="ov"><div id="sheet" data-c="">
   <div class="grab"></div>
+  <button class="btn" id="ok">Done</button>
   <input id="t" placeholder="Title" autocomplete="off">
   <textarea id="b" placeholder="Write your note"></textarea>
   <div class="bar tray" id="cols"></div>
@@ -445,12 +453,11 @@ try{
     <button class="btn" id="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1.1 5.9 3.1 3.1v1.5H7v-1.5l3.1-3.1L9 4z"/><path d="M12 14.5V20"/></svg><span>Pin</span></button>
     <button class="btn" id="mv" title="Move to folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.6l2 2.2h7.4a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/></svg><span>My Notes</span></button>
     <button class="btn" id="dl">Delete</button>
-    <span class="sp"></span>
-    <button class="btn" id="ok">Done</button>
   </div>
 </div></div>
 <div id="fv"><div class="dlg"><h3 id="fh">New folder</h3><input id="fn" maxlength="40" placeholder="Folder name" autocomplete="off"><div class="dact"><button class="btn" id="fcancel">Cancel</button><button class="btn" id="fsave">Save</button></div></div></div>
 <div id="pk"><div class="dlg"><h3>Move to folder</h3><div class="plist" id="plist"></div><div class="dact"><button class="btn" id="pcancel">Cancel</button></div></div></div>
+<div id="fa"><div class="dlg"><h3 id="fah">Folder</h3><div class="dact"><button class="btn" id="farename">Rename</button><button class="btn" id="fadel">Delete</button></div><div class="dact"><button class="btn" id="facancel">Cancel</button></div></div></div>
 <script>
 (function(){
 var APP_VERSION="2.1.0";
@@ -530,20 +537,21 @@ function drawPath(){
   P.scrollLeft=P.scrollWidth;
 }
 function clearSearch(){var q=$("q");q.value="";q.classList.remove("on");$("sb").className="ri";}
+var FHUE=[178,245,300,32,150,340,200,75];
+function fhue(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))%997;return FHUE[h%FHUE.length];}
 function folderCard(fo,flat){
-  var d=document.createElement("div");d.className="fcard";
+  var d=document.createElement("div");d.className="fcard";d.style.setProperty("--fh",fhue(fo.id));
   var ic=document.createElement("div");ic.className="fico";ic.innerHTML=ICON.folder;
   var m=document.createElement("div");m.className="fmeta";
-  var nm=document.createElement("div");nm.className="fname";nm.textContent=fo.name;
+  var nm=document.createElement("div");nm.className="fname";nm.textContent=fo.name;nm.title=fo.name;
   var sb=document.createElement("div");sb.className="fsub";
-  sb.textContent=(flat?(fo.parent?pathText(fo.parent):"My Notes")+" \u00b7 ":"")+folderSub(fo);
+  var cnt=inNotes(fo.id).length;
+  sb.textContent=flat?(fo.parent?pathText(fo.parent):"My Notes"):(cnt+(cnt===1?" note":" notes"));
   m.appendChild(nm);m.appendChild(sb);
-  var a=document.createElement("div");a.className="ca";
-  a.appendChild(mk("edit","Rename folder",function(){openFDlg("rename",fo);}));
-  var del=mk("trash","Delete folder",function(b){
-    if(b.dataset.s){deleteFolder(fo);}else{armSure(b,"trash");}
-  });del.classList.add("del");a.appendChild(del);
-  d.appendChild(ic);d.appendChild(m);d.appendChild(a);
+  var more=document.createElement("button");more.className="fmore";more.type="button";more.setAttribute("aria-label","Folder options");
+  more.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
+  more.onclick=function(e){e.stopPropagation();openFA(fo);};
+  d.appendChild(ic);d.appendChild(m);d.appendChild(more);
   d.onclick=function(){if(flat)clearSearch();goFolder(fo.id);};
   return d;
 }
@@ -594,8 +602,9 @@ function buildPicker(){
     kids(parent).forEach(function(f){item(f.id,f.name,depth);walk(f.id,depth+1);});
   })("",1);
 }
-function layerOpen(){return !!cur||$("abv").className==="on"||$("fv").className==="on"||$("pk").className==="on";}
+function layerOpen(){return !!cur||$("abv").className==="on"||$("fv").className==="on"||$("pk").className==="on"||$("fa").className==="on";}
 function closeLayers(){
+  if($("fa").className==="on"){closeFA();return;}
   if($("pk").className==="on"){$("pk").className="";return;}
   if($("fv").className==="on"){closeFDlg();return;}
   if($("abv").className==="on"){$("abv").className="";return;}
@@ -609,6 +618,25 @@ window.addEventListener("popstate",function(e){
   if(i>=0)stack.length=i+1;else stack=[f];
   curFolder=f;render();
 });
+
+/*ANDROID_BACK*/
+(function(){
+  var C=window.Capacitor,AP=C&&C.Plugins&&C.Plugins.App;
+  if(!C||!C.isNativePlatform||!C.isNativePlatform()||!AP||!AP.addListener)return;
+  AP.addListener("backButton",function(){
+    if(layerOpen()){closeLayers();return;}
+    if($("mp").classList.contains("on")){$("mp").classList.remove("on");$("menu").className="ri";return;}
+    if($("q").classList.contains("on")||$("q").value.trim()){$("q").value="";$("q").classList.remove("on");$("sb").className="ri";render();return;}
+    if(showTrash){showTrash=false;render();return;}
+    if(curFolder){
+      var p=folderById(curFolder),f=p?(p.parent||""):"";
+      var i=stack.lastIndexOf(f);
+      if(i>=0)stack.length=i+1;else stack=[f];
+      curFolder=f;render();return;
+    }
+    try{AP.minimizeApp();}catch(e){}
+  });
+})();
 $("nf").onclick=function(){openFDlg("new",null);};
 $("fcancel").onclick=closeFDlg;
 $("fsave").onclick=saveFDlg;
@@ -617,6 +645,13 @@ $("fv").onclick=function(e){if(e.target===this)closeFDlg();};
 $("mv").onclick=function(){buildPicker();$("pk").className="on";};
 $("pcancel").onclick=function(){$("pk").className="";};
 $("pk").onclick=function(e){if(e.target===this)$("pk").className="";};
+var faFo=null;
+function openFA(fo){faFo=fo;$("fah").textContent=fo.name;$("fa").className="on";}
+function closeFA(){$("fa").className="";faFo=null;}
+$("facancel").onclick=closeFA;
+$("fa").onclick=function(e){if(e.target===this)closeFA();};
+$("farename").onclick=function(){var f=faFo;closeFA();if(f)openFDlg("rename",f);};
+$("fadel").onclick=function(){var f=faFo;closeFA();if(f)deleteFolder(f);};
 function toTrash(n){
   if(!n)return;
   trash.unshift({id:n.id,title:n.title||"",body:n.body||"",color:n.color||"",pinned:!!n.pinned,folder:n.folder||"",updated:n.updated||Date.now(),deleted:Date.now()});
@@ -693,8 +728,8 @@ function chrome(){
   $("navHome").className="ri"+(isT?"":" on");
   $("tr").className="ri"+(isT?" on":"");
   var searching=$("q").value.trim()!=="";
-  $("pathbar").style.display=(isT||searching||!inF)?"none":"flex";
-  if(!isT&&!searching)drawPath();
+  $("pathbar").style.display=(isT||searching)?"none":"flex";
+  if(!isT&&!searching){drawPath();$("path").style.display=inF?"flex":"none";}
 }
 function render(){
   if(curFolder&&!folderById(curFolder)){curFolder="";stack=[""];}
