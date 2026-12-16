@@ -1,5 +1,20 @@
 {
   "appId": "com.sabir.mynotes",
   "appName": "My Notes",
-  "webDir": "www"
+  "webDir": "www",
+  "backgroundColor": "#0a0e14",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "launchAutoHide": false,
+      "backgroundColor": "#0a0e14",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": true
+    }
+  }
 }
+
+"@capacitor/splash-screen": "^6.0.0"
