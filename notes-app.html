@@ -343,17 +343,19 @@ h2{
 #nf:active{transform:scale(.94)}
 h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:10px;margin:2px 0 18px}
-.fcard{--fh:210;--fc:hsl(var(--fh) 50% 35%);--fcbg:hsl(var(--fh) 50% 40% / .17);position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 9px;border-radius:17px;background:var(--card);border:1px solid var(--card-brd);box-shadow:var(--sh-sm);cursor:pointer;color:var(--fg);min-width:0;text-align:center;transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .2s ease}
-.fcard:active{transform:scale(.985)}
-.fcard::after{content:"";position:absolute;inset:0;border-radius:17px;background:var(--fcbg);pointer-events:none}
-.fcard>*{position:relative;z-index:1}
-:root[data-theme="dark"] .fcard{--fc:hsl(var(--fh) 60% 70%);--fcbg:hsl(var(--fh) 60% 62% / .18)}
-.fico{width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:hsl(var(--fh) 52% 44% / .22);color:var(--fc)}
-.fico svg{width:18px;height:18px}
+.fcard{--fh:210;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 5px 9px;border-radius:15px;background:transparent;border:1px solid hsl(var(--fh) 50% 50% / .45);box-shadow:none;cursor:pointer;color:var(--fg);min-width:0;text-align:center;transition:transform .18s cubic-bezier(.22,.61,.36,1),border-color .18s ease}
+.fcard:active{transform:scale(.93)}
+:root[data-theme="dark"] .fcard{border-color:hsl(var(--fh) 55% 64% / .40)}
+.fcard:hover{border-color:hsl(var(--fh) 55% 50% / .70)}
+.fcard:active{border-color:hsl(var(--fh) 60% 52% / .70)}
+.fico{position:relative;width:46px;height:38px;color:hsl(var(--fh) 62% 57%);filter:drop-shadow(0 2px 5px hsl(var(--fh) 45% 30% / .16))}
+:root[data-theme="dark"] .fico{color:hsl(var(--fh) 56% 54%)}
+.fico svg.fsvg{width:100%;height:100%;display:block}
+.femo{position:absolute;left:50%;top:61%;transform:translate(-50%,-50%);width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font-size:11.5px;line-height:1;box-shadow:0 1px 2px rgba(16,32,56,.12)}
 .fmeta{width:100%;min-width:0}
-.fname{font-size:11.5px;font-weight:640;letter-spacing:-.01em;line-height:1.22;min-height:2.44em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:break-word}
-.fsub{font-size:9.5px;color:var(--faint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fmore{position:absolute;top:2px;right:2px;z-index:2;width:22px;height:22px;border:0;background:transparent;color:var(--faint);display:flex;align-items:center;justify-content:center;padding:0;opacity:.8}
+.fname{font-size:11px;font-weight:640;letter-spacing:-.01em;line-height:1.22;min-height:2.44em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:break-word}
+.fsub{font-size:9px;color:var(--faint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmore{position:absolute;top:3px;right:3px;z-index:2;width:20px;height:20px;border:0;background:transparent;color:var(--faint);display:flex;align-items:center;justify-content:center;padding:0;opacity:.8}
 .fmore svg{width:14px;height:14px}
 
 #fv,#pk,#fa{position:fixed;inset:0;z-index:28;display:none;background:rgba(12,20,32,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -363,6 +365,15 @@ h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dlg h3{margin:0 0 12px;font-size:16px;font-weight:660;letter-spacing:-.02em}
 #fn{width:100%;height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:15.5px;outline:0}
 #fn:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.flab{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:650;margin:14px 2px 8px}
+#fcols{display:flex;gap:8px;flex-wrap:wrap;padding:0 2px}
+#fcols .sw{width:28px;height:28px;border-radius:50%;border:0;padding:0;background:hsl(var(--h) 62% 57%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transition:transform .15s ease}
+#fcols .sw:active{transform:scale(.9)}
+#fcols .sw.sel{box-shadow:0 0 0 2px var(--bg-top),0 0 0 4px var(--fg)}
+#ficos{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-height:148px;overflow-y:auto;padding:2px;overscroll-behavior:contain}
+#ficos button{height:32px;border:1px solid transparent;border-radius:10px;background:transparent;font-size:16px;line-height:1;padding:0}
+#ficos button.sel{border-color:var(--accent);background:var(--accent-soft)}
+#ficos button.none{font-size:10px;color:var(--muted)}
 /* ---------- folder dashboard ---------- */
 #fdb{position:fixed;inset:0;z-index:30;display:none;background:rgba(12,20,32,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #fdb.on{display:flex;align-items:center;justify-content:center;padding:18px;animation:fade .2s ease}
@@ -493,9 +504,9 @@ try{
   <div class="dblist" id="dblist"></div>
   <button class="dbnew" id="fdbnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></svg>Create folder</button>
 </div></div>
-<div id="fv"><div class="dlg"><h3 id="fh">New folder</h3><input id="fn" maxlength="40" placeholder="Folder name" autocomplete="off"><div class="dact"><button class="btn" id="fcancel">Cancel</button><button class="btn" id="fsave">Save</button></div></div></div>
+<div id="fv"><div class="dlg"><h3 id="fh">New folder</h3><input id="fn" maxlength="40" placeholder="Folder name" autocomplete="off"><div class="flab">Colour</div><div id="fcols"></div><div class="flab">Icon</div><div id="ficos"></div><div class="dact"><button class="btn" id="fcancel">Cancel</button><button class="btn" id="fsave">Save</button></div></div></div>
 <div id="pk"><div class="dlg"><h3>Move to folder</h3><div class="plist" id="plist"></div><div class="dact"><button class="btn" id="pcancel">Cancel</button></div></div></div>
-<div id="fa"><div class="dlg"><h3 id="fah">Folder</h3><div class="dact"><button class="btn" id="farename">Rename</button><button class="btn" id="fadel">Delete</button></div><div class="dact"><button class="btn" id="facancel">Cancel</button></div></div></div>
+<div id="fa"><div class="dlg"><h3 id="fah">Folder</h3><div class="dact"><button class="btn" id="farename">Edit</button><button class="btn" id="fadel">Delete</button></div><div class="dact"><button class="btn" id="facancel">Cancel</button></div></div></div>
 <script>
 (function(){
 var APP_VERSION="2.1.0";
@@ -519,11 +530,12 @@ function loadTrash(){try{var r=localStorage.getItem(TKEY);trash=r?JSON.parse(r):
 function saveTrash(){try{localStorage.setItem(TKEY,JSON.stringify(trash));}catch(e){}}
 /*FOLDERS*/
 var FKEY="folders_v1",folders=[],curFolder="",stack=[""],fmode=null;
+ICON.folderSolid='<svg class="fsvg" viewBox="0 0 48 40" aria-hidden="true"><path d="M3 9.5A4.5 4.5 0 0 1 7.5 5h10.2c1.2 0 2.3.5 3.1 1.4l2.3 2.6h16.4A4.5 4.5 0 0 1 44 13.5v17A4.5 4.5 0 0 1 39.5 35h-32A4.5 4.5 0 0 1 3 30.5v-21z" fill="currentColor"/><path d="M26 9.6h13.4A4.5 4.5 0 0 1 44 14.1v3.4H26z" fill="#fff" opacity=".2"/></svg>';
 ICON.folder='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.6l2 2.2h7.4a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/></svg>';
 function loadFolders(){
   try{var r=localStorage.getItem(FKEY);folders=r?JSON.parse(r):[];if(!Array.isArray(folders))folders=[];}catch(e){folders=[];}
   folders=folders.filter(function(f){return f&&typeof f.id==="string"&&typeof f.name==="string";}).map(function(f){
-    return {id:f.id,name:f.name,parent:typeof f.parent==="string"?f.parent:"",updated:Number(f.updated)||Date.now()};
+    return {id:f.id,name:f.name,parent:typeof f.parent==="string"?f.parent:"",updated:Number(f.updated)||Date.now(),hue:(typeof f.hue==="number"?f.hue:null),icon:(typeof f.icon==="string"?f.icon:"")};
   });
 }
 function saveFolders(){try{localStorage.setItem(FKEY,JSON.stringify(folders));}catch(e){}}
@@ -577,9 +589,13 @@ function drawPath(){
 function clearSearch(){var q=$("q");q.value="";q.classList.remove("on");$("sb").className="ri";}
 var FHUE=[178,245,300,32,150,340,200,75];
 function fhue(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))%997;return FHUE[h%FHUE.length];}
+function fhueOf(f){return (f&&typeof f.hue==="number")?f.hue:fhue(f.id);}
+var FPALH=[262,214,186,152,40,18,344,300];
+var FEMOJI=["","\ud83d\udcc1","\ud83d\udcdd","\ud83d\udca1","\ud83d\udcb0","\ud83c\udfe0","\ud83d\uded2","\u2708\ufe0f","\ud83c\udf7d\ufe0f","\ud83c\udfb5","\ud83c\udfac","\ud83d\udcda","\ud83d\udcbc","\ud83c\udfaf","\u2764\ufe0f","\u2b50","\ud83d\udd27","\ud83e\ude7a","\ud83d\udc3e","\ud83c\udf31","\ud83c\udfa8","\ud83c\udfcb\ufe0f","\ud83e\uddfe","\ud83d\udcf7","\ud83c\udf93","\ud83c\udf81","\u23f0","\ud83d\udd12","\ud83c\udf40","\u2615","\ud83d\ude97","\ud83e\uddf3","\ud83d\udc55","\ud83c\udfae","\ud83c\udf0d","\u2728","\ud83d\udd25","\u2705","\ud83e\udde0","\ud83d\udee0\ufe0f"];
 function folderCard(fo,flat){
-  var d=document.createElement("div");d.className="fcard";d.style.setProperty("--fh",fhue(fo.id));
-  var ic=document.createElement("div");ic.className="fico";ic.innerHTML=ICON.folder;
+  var d=document.createElement("div");d.className="fcard";d.style.setProperty("--fh",fhueOf(fo));
+  var ic=document.createElement("div");ic.className="fico";ic.innerHTML=ICON.folderSolid;
+  if(fo.icon){var em=document.createElement("span");em.className="femo";em.textContent=fo.icon;ic.appendChild(em);}
   var m=document.createElement("div");m.className="fmeta";
   var nm=document.createElement("div");nm.className="fname";nm.textContent=fo.name;nm.title=fo.name;
   var sb=document.createElement("div");sb.className="fsub";
@@ -601,10 +617,30 @@ function deleteFolder(fo){
   saveFolders();save();render();
   toast("Folder deleted. Its items moved up.");
 }
+function buildFCols(){
+  var w=$("fcols");w.textContent="";
+  FPALH.forEach(function(h){
+    var b=document.createElement("button");b.type="button";b.className="sw"+(fmode.hue===h?" sel":"");
+    b.style.setProperty("--h",h);b.setAttribute("aria-label","Folder colour");
+    b.onclick=function(){fmode.hue=h;buildFCols();};
+    w.appendChild(b);
+  });
+}
+function buildFIcons(){
+  var w=$("ficos");w.textContent="";
+  FEMOJI.forEach(function(e){
+    var b=document.createElement("button");b.type="button";b.className=(fmode.icon===e?"sel":"")+(e?"":" none");
+    b.textContent=e||"None";b.setAttribute("aria-label",e?"Folder icon":"No icon");
+    b.onclick=function(){fmode.icon=e;buildFIcons();};
+    w.appendChild(b);
+  });
+}
 function openFDlg(mode,fo){
-  fmode={t:mode,id:fo?fo.id:""};
-  $("fh").textContent=mode==="new"?"New folder":"Rename folder";
-  $("fn").value=fo?fo.name:"";$("fv").className="on";
+  fmode={t:mode,id:fo?fo.id:"",hue:fo?fhueOf(fo):FPALH[folders.length%FPALH.length],icon:fo?(fo.icon||""):""};
+  $("fh").textContent=mode==="new"?"New folder":"Edit folder";
+  $("fn").value=fo?fo.name:"";
+  buildFCols();buildFIcons();
+  $("fv").className="on";
   setTimeout(function(){$("fn").focus();try{$("fn").select();}catch(e){}},60);
 }
 function closeFDlg(){$("fv").className="";fmode=null;}
@@ -614,13 +650,13 @@ function saveFDlg(){
   if(!name){toast("Please type a folder name.");return;}
   if(fmode.t==="new"){
     if(nameTaken(curFolder,name,"")){toast("This folder name already exists here.");return;}
-    folders.push({id:"f"+Date.now()+"-"+Math.floor(Math.random()*1e6),name:name,parent:curFolder,updated:Date.now()});
+    folders.push({id:"f"+Date.now()+"-"+Math.floor(Math.random()*1e6),name:name,parent:curFolder,updated:Date.now(),hue:fmode.hue,icon:fmode.icon||""});
     toast("Folder created.");
   }else{
     var fo=folderById(fmode.id);
     if(fo){
       if(nameTaken(fo.parent,name,fo.id)){toast("This folder name already exists here.");return;}
-      fo.name=name;fo.updated=Date.now();
+      fo.name=name;fo.hue=fmode.hue;fo.icon=fmode.icon||"";fo.updated=Date.now();
     }
   }
   saveFolders();closeFDlg();render();
@@ -707,7 +743,8 @@ function renderFDash(){
       var ch=document.createElement("button");ch.className="dchev"+(has?"":" none")+(dbClosed[f.id]?" closed":"");
       ch.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
       if(has)ch.onclick=function(e){e.stopPropagation();dbClosed[f.id]=!dbClosed[f.id];renderFDash();};
-      var ic=document.createElement("span");ic.className="dico";ic.style.setProperty("--fh",fhue(f.id));ic.innerHTML=ICON.folder;
+      var ic=document.createElement("span");ic.className="dico";ic.style.setProperty("--fh",fhueOf(f));
+      if(f.icon){ic.textContent=f.icon;ic.style.fontSize="13px";}else{ic.innerHTML=ICON.folder;}
       var nm=document.createElement("span");nm.className="dname";nm.textContent=f.name;nm.title=f.name;
       var cn=document.createElement("span");cn.className="dcnt";cn.textContent=dbCount(f.id);
       row.appendChild(ch);row.appendChild(ic);row.appendChild(nm);row.appendChild(cn);
@@ -930,7 +967,7 @@ $("fi").onchange=function(){
       var fa=(!Array.isArray(d)&&Array.isArray(d.folders))?d.folders:[];
       fa.forEach(function(x){
         if(!x||typeof x.id!=="string"||typeof x.name!=="string")return;
-        var fo={id:x.id,name:String(x.name).slice(0,40),parent:typeof x.parent==="string"?x.parent:"",updated:Number(x.updated)||Date.now()};
+        var fo={id:x.id,name:String(x.name).slice(0,40),parent:typeof x.parent==="string"?x.parent:"",updated:Number(x.updated)||Date.now(),hue:(typeof x.hue==="number"?x.hue:null),icon:(typeof x.icon==="string"?x.icon:"")};
         var k=folders.findIndex(function(y){return y.id===fo.id;});
         if(k<0){folders.push(fo);fAdded++;}else if(fo.updated>folders[k].updated){folders[k]=fo;}
       });
