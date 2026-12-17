@@ -379,6 +379,10 @@ h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---------- folder dashboard ---------- */
 #fdb{position:fixed;inset:0;z-index:30;display:none;background:var(--bg);align-items:stretch;justify-content:center;padding:0;animation:fade .18s ease}
 #fdb.on{display:flex}
+
+/* these four overlays were missing their .on rule, so they never appeared */
+#abv.on{display:flex}
+#fv.on,#pk.on,#fa.on{display:flex}
 .dbp{position:relative;width:100%;max-width:none;height:100%;max-height:none;display:flex;flex-direction:column;background:var(--bg);border:0;border-radius:0;box-shadow:none;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"] .dbp{background:var(--bg)}
 .dbh{display:flex;align-items:center;gap:10px;padding:16px 16px 8px}
