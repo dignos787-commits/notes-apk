@@ -21,7 +21,22 @@ $("sb").onclick=function(){
   if(q.classList.contains("on")){q.focus();}else{q.value="";render();}
   $("sb").className="ri"+(q.classList.contains("on")?" on":"");
 };
-$("menu").onclick=function(){$("mp").classList.toggle("on");$("menu").className="ri"+($("mp").classList.contains("on")?" on":"");};
+function openMenu(){
+  var rail=document.querySelector(".rail"),r=rail?rail.getBoundingClientRect():{bottom:60};
+  $("mp").style.top=Math.round(r.bottom+8)+"px";
+  $("mp").style.left="10px";
+  $("mp").classList.add("on");
+  $("menu").className="ri on";
+}
+function closeMenu(){$("mp").classList.remove("on");$("menu").className="ri";}
+$("menu").onclick=function(){
+  if($("mp").classList.contains("on"))closeMenu();else openMenu();
+};
+document.addEventListener("click",function(e){
+  if(!$("mp").classList.contains("on"))return;
+  if($("mp").contains(e.target)||$("menu").contains(e.target))return;
+  closeMenu();
+});
 $("tr").onclick=function(){
   showTrash=!showTrash;$("mp").classList.remove("on");$("menu").className="ri";
   $("q").value="";$("q").classList.remove("on");$("sb").className="ri";render();
