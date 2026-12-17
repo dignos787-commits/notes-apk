@@ -25,7 +25,29 @@ jobs:
             git push
           fi
       - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
-      - run: mkdir -p www && cp notes-app.html www/index.html
+      - run: mkdir -p www && cp index.html app.css *.js www/
+      - name: Single-file preview for quick testing
+        continue-on-error: true
+        run: |
+          cat > inline.js <<'EOF'
+          const fs = require("fs");
+          let h = fs.readFileSync("www/index.html", "utf8");
+          h = h.replace(/<link rel="stylesheet" href="([^"]+)">/g, function (m, p) {
+            return "<style>\n" + fs.readFileSync("www/" + p, "utf8") + "\n</style>";
+          });
+          h = h.replace(/<script src="([^"]+)"><\/script>/g, function (m, p) {
+            return "<script>\n" + fs.readFileSync("www/" + p, "utf8") + "\n</script>";
+          });
+          fs.writeFileSync("preview.html", h);
+          console.log("preview.html " + fs.statSync("preview.html").size + " bytes");
+          EOF
+          node inline.js
+      - name: Upload preview
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-html-${{ github.run_number }}
+          path: preview.html
       - name: Show build number inside the app
         run: |
           sed -i -E 's/(var APP_VERSION="[^" ]*)( build [0-9]+)?"/\1 build ${{ github.run_number }}"/' www/index.html
