@@ -47,6 +47,10 @@ try{
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="4.5"/><path d="M7.5 9.5h9M7.5 13.5h6"/></svg>
       </div>
       <div class="hmeta"><span class="eyebrow" id="sub">Library</span><h1>My Notes</h1></div>
+      <button id="thb" aria-label="Light or dark" title="Light or dark">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/></svg>
+      </button>
     </div>
         <div class="pathbar" id="pathbar"><div class="path" id="path"></div></div>
     <div class="srow" id="srow">
@@ -93,12 +97,11 @@ try{
     <div id="mp">
       <div class="dbh"><h3>More</h3><button class="dbx" id="morex" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="dblist">
-      <button class="mrow" id="mTheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 0 0 16.8z" fill="currentColor" stroke="none"/></svg>Light or dark</button>
       <button class="mrow" id="mTrash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5.6A1.6 1.6 0 0 1 11.1 4h1.8a1.6 1.6 0 0 1 1.6 1.6V7"/><path d="M6.8 7l.7 11.3A2 2 0 0 0 9.5 20.2h5a2 2 0 0 0 2-1.9L17.2 7"/></svg>Trash</button>
       <button class="mrow" id="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M8 11l4 4 4-4M4.5 17.5v1A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-1"/></svg>Save backup file</button>
       <button class="mrow" id="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5A7.5 7.5 0 1 1 6.7 16M4.5 4.8v5.7h5.7"/></svg>Restore from backup</button>
       <button class="mrow" id="fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.6l2 2.2h7.4a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/><path d="M9.5 14h5"/></svg>Manage folders</button>
-      <button class="mrow" id="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>About<span class="mver" id="mver">UI 2.3.1</span></button>
+      <button class="mrow" id="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>About<span class="mver" id="mver">UI 2.3.2</span></button>
       </div>
     </div>
 <div id="abv"><div id="about" role="dialog" aria-label="About My Notes">
@@ -135,7 +138,7 @@ try{
 <div id="fv"><div class="dlg"><h3 id="fh">New folder</h3><input id="fn" maxlength="40" placeholder="Folder name" autocomplete="off"><div class="flab">Colour</div><div id="fcols"></div><div class="flab">Icon</div><div id="ficos"></div><div class="dact"><button class="btn" id="fcancel">Cancel</button><button class="btn" id="fsave">Save</button></div></div></div>
 <div id="pk"><div class="dlg"><h3>Move to folder</h3><div class="plist" id="plist"></div><div class="dact"><button class="btn" id="pcancel">Cancel</button></div></div></div>
 <div id="fa"><div class="dlg"><h3 id="fah">Folder</h3><div class="dact"><button class="btn" id="farename">Edit</button><button class="btn" id="fadel">Delete</button></div><div class="dact"><button class="btn" id="facancel">Cancel</button></div></div></div>
-<script>var APP_VERSION="2.3.1";</script>
+<script>var APP_VERSION="2.3.2";</script>
 <script src="base.js"></script>
 <script src="folders.js"></script>
 <script src="notes.js"></script>
@@ -195,7 +198,7 @@ try{
   };
   G("morex").onclick=function(){closeMenu();setNav(0);};
   G("mTrash").onclick=function(){closeMenu();var t=G("tr");if(t&&t.onclick)t.onclick();};
-  G("mTheme").onclick=function(){closeMenu();if(window.toggleTheme)toggleTheme(window.innerWidth-46,86);};
+  G("thb").onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();if(window.toggleTheme)toggleTheme(window.innerWidth-46,54);};
   var q=G("q");
   q.addEventListener("focus",function(){searchExp(true);});
   q.addEventListener("blur",function(){if(!q.value.trim())searchExp(false);});
