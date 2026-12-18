@@ -98,7 +98,7 @@ try{
       <button class="mrow" id="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M8 11l4 4 4-4M4.5 17.5v1A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-1"/></svg>Save backup file</button>
       <button class="mrow" id="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5A7.5 7.5 0 1 1 6.7 16M4.5 4.8v5.7h5.7"/></svg>Restore from backup</button>
       <button class="mrow" id="fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.6l2 2.2h7.4a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/><path d="M9.5 14h5"/></svg>Manage folders</button>
-      <button class="mrow" id="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>About<span class="mver" id="mver">UI 2.3.0</span></button>
+      <button class="mrow" id="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>About<span class="mver" id="mver">UI 2.3.1</span></button>
       </div>
     </div>
 <div id="abv"><div id="about" role="dialog" aria-label="About My Notes">
@@ -135,7 +135,7 @@ try{
 <div id="fv"><div class="dlg"><h3 id="fh">New folder</h3><input id="fn" maxlength="40" placeholder="Folder name" autocomplete="off"><div class="flab">Colour</div><div id="fcols"></div><div class="flab">Icon</div><div id="ficos"></div><div class="dact"><button class="btn" id="fcancel">Cancel</button><button class="btn" id="fsave">Save</button></div></div></div>
 <div id="pk"><div class="dlg"><h3>Move to folder</h3><div class="plist" id="plist"></div><div class="dact"><button class="btn" id="pcancel">Cancel</button></div></div></div>
 <div id="fa"><div class="dlg"><h3 id="fah">Folder</h3><div class="dact"><button class="btn" id="farename">Edit</button><button class="btn" id="fadel">Delete</button></div><div class="dact"><button class="btn" id="facancel">Cancel</button></div></div></div>
-<script>var APP_VERSION="2.3.0";</script>
+<script>var APP_VERSION="2.3.1";</script>
 <script src="base.js"></script>
 <script src="folders.js"></script>
 <script src="notes.js"></script>
@@ -200,18 +200,50 @@ try{
   q.addEventListener("focus",function(){searchExp(true);});
   q.addEventListener("blur",function(){if(!q.value.trim())searchExp(false);});
   G("qc").onclick=function(){q.value="";searchExp(false);q.blur();if(window.render)render();};
+  /* the two small actions sit in the band between the folders and the notes.
+     #qk stays in the body as the hidden master, so its handlers never get destroyed by a re-render;
+     a fresh copy is placed inside the list after every render. */
+  var masterQK=G("qk"),qkObs=null,qkHTML="";
+  function buildQK(){
+    var list=G("list");if(!list||!masterQK)return;
+    if(qkObs)qkObs.disconnect();
+    var old=G("qkc"),html=masterQK.innerHTML;
+    if(!window.showTrash){
+      var target=null,kids=list.children;
+      for(var i=0;i<kids.length;i++){
+        var el=kids[i],cl=el.className||"";
+        if(el.tagName==="H2"){target=el;break;}
+        if(cl.indexOf("ngrid")>=0){target=el;break;}
+      }
+      if(!(old&&old.parentNode===list&&html===qkHTML&&(target?old.nextElementSibling===target:old===list.lastElementChild))){
+        if(old&&old.parentNode)old.parentNode.removeChild(old);
+        var c=document.createElement("div");c.id="qkc";c.className="qkrow";c.innerHTML=html;
+        var bs=c.querySelectorAll("button");
+        for(var j=0;j<bs.length;j++){
+          bs[j].removeAttribute("id");
+          (function(b,k){b.onclick=function(e){if(e.stopPropagation)e.stopPropagation();var m=masterQK.querySelectorAll("button")[k];if(m)m.click();buildQK();};})(bs[j],j);
+        }
+        if(target)list.insertBefore(c,target);else list.appendChild(c);
+        qkHTML=html;
+      }
+    }else if(old&&old.parentNode){old.parentNode.removeChild(old);}
+    if(qkObs)qkObs.observe(list,{childList:true});
+  }
+  if(window.MutationObserver){qkObs=new MutationObserver(function(){buildQK();});qkObs.observe(G("list"),{childList:true});}
+  buildQK();
+
   var ovEl=G("ov");
   function markEdit(){if(ovEl)document.body.classList.toggle("editing",(" "+ovEl.className+" ").indexOf(" on ")>=0);}
   if(ovEl&&window.MutationObserver)new MutationObserver(markEdit).observe(ovEl,{attributes:true,attributeFilter:["class"]});
   markEdit();
   function syncChrome(){
-    var t=!!window.showTrash,s=G("srow"),vt=G("vt"),nf=G("nf"),ad=G("add"),pb=G("pathbar"),qk=G("qk");
+    var t=!!window.showTrash,s=G("srow"),vt=G("vt"),nf=G("nf"),ad=G("add"),pb=G("pathbar");
     if(pb)pb.style.display=(t||window.curFolder||(G("q").value||"").trim())?"flex":"none";
     if(s)s.style.display=t?"none":"flex";
     if(vt)vt.style.display=t?"none":"flex";
     if(nf)nf.style.display=t?"none":"flex";
     if(ad)ad.style.display=t?"none":"flex";
-    if(qk)qk.style.display=t?"none":"flex";
+    buildQK();
   }
   /* keep the active bubble in step with whichever page is open */
   document.addEventListener("click",function(){
