@@ -570,3 +570,39 @@ main{padding-bottom:150px}
 :root[data-theme="dark"] #thb .i-moon{display:none}
 :root[data-theme="dark"] #thb .i-sun{display:block}
 .sectlink{display:none!important}
+
+/* --- 2.3.3 --- */
+/* pages appear at once: no fade over the home screen */
+#fdb.on,#mp.on,#graphv.on{animation:pageIn .16s ease}
+@keyframes pageIn{from{transform:translateY(6px)}to{transform:none}}
+
+/* create folder is an icon in the Folders header, top right */
+#fdb .dbh .dbnew{
+  margin:0;padding:0;flex:0 0 40px;width:40px;height:40px;border-radius:14px;
+  background:var(--card);color:var(--accent);border:1px solid var(--card-brd);box-shadow:var(--sh-sm);
+}
+#fdb .dbh .dbnew svg{width:19px;height:19px}
+#fdb .dbh{padding:14px 16px 6px}
+#fdb .dbp{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+
+/* the whole folder list on one screen */
+.drow{padding:8px 10px;gap:8px;border-radius:12px}
+.dico{width:24px;height:24px;flex:0 0 24px;border-radius:7px}
+.dico svg{width:14px;height:14px}
+.dicoic{font-size:11px}
+.dname{font-size:14px}
+.dcnt{font-size:12px}
+.dblist{padding:0 8px 4px}
+.dbsum{padding:0 18px 6px}
+
+/* --- 2.4.0: graph view canvas --- */
+#graphv{display:none;position:fixed;inset:0;z-index:35;background:var(--bg)}
+#graphv.on{display:block;animation:pageIn .16s ease}
+#gcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
+.ghint{
+  position:absolute;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);
+  padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--card-brd);
+  color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:var(--sh-sm);
+  transition:opacity .7s ease;pointer-events:none;z-index:2;
+}
+.ghint.off{opacity:0}
