@@ -528,3 +528,37 @@ main{padding:4px 12px 154px}
 .bn.on{color:var(--navfg)}
 
 :root[data-theme="dark"] .bnav{box-shadow:var(--sh-md),inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* ============ 2.3.0 ============ */
+/* the bottom bar is the only way between pages: no × on Folders / More */
+#morex,#fdbx{display:none!important}
+
+/* view toggle + new folder live at the bottom right, just above the + button */
+#qk{
+  position:fixed;right:18px;bottom:calc(172px + env(safe-area-inset-bottom,0px));z-index:6;
+  display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  box-shadow:var(--sh-md),inset 0 1px 0 rgba(255,255,255,.45);
+}
+#qk #vt,#qk #nf{
+  flex:0 0 40px;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;
+  background:transparent;box-shadow:none;color:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+}
+#qk #vt svg,#qk #nf svg{width:19px;height:19px}
+#qk #vt:active,#qk #nf:active{transform:scale(.92);background:var(--accent-soft)}
+#add{z-index:6}
+
+/* nothing scrolls visibly under the bar */
+body::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;height:96px;z-index:38;pointer-events:none;
+  background:linear-gradient(to top,var(--bg) 0%,var(--bg) 58%,rgba(0,0,0,0) 100%);
+}
+
+/* the note editor covers the bar, and the bar steps aside while writing */
+#ov{z-index:60}
+body.editing .bnav,body.editing #add,body.editing #qk{display:none!important}
+
+main{padding-bottom:150px}
+.dbp{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
