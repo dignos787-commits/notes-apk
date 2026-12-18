@@ -72,13 +72,21 @@ try{
 <div id="toast"></div>
 <div id="graphv">
   <canvas id="gcv"></canvas>
-  <div class="gbar"><div class="gseg" id="gseg">
-    <button class="gs on" type="button" data-gm="folders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.7 8.2a2.6 2.6 0 0 1 2.6-2.6h2.8c.6 0 1.2.2 1.6.6l1.2 1.1c.4.4 1 .6 1.6.6h4.2a2.6 2.6 0 0 1 2.6 2.6v6.9a2.6 2.6 0 0 1-2.6 2.6H6.3a2.6 2.6 0 0 1-2.6-2.6V8.2z"/></svg><span>Folders</span></button>
-    <button class="gs" type="button" data-gm="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 13.4a3.6 3.6 0 0 0 5.1 0l2.6-2.6a3.6 3.6 0 1 0-5.1-5.1l-1.2 1.2"/><path d="M13.4 10.6a3.6 3.6 0 0 0-5.1 0l-2.6 2.6a3.6 3.6 0 1 0 5.1 5.1l1.2-1.2"/></svg><span>Notes</span></button>
-  </div><div class="gseg" id="gsst">
-    <button class="gs on" type="button" data-gst="dots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="12" r="2.1"/><circle cx="18" cy="7" r="2.1"/><circle cx="18" cy="17" r="2.1"/><path d="M7.9 11.1l8.2-3.3M7.9 12.9l8.2 3.3"/></svg><span>Dots</span></button>
-    <button class="gs" type="button" data-gst="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3"/><path d="M7 12c3 0 3-6 6-6h3M7 12c3 0 3 6 6 6h3"/><circle cx="18.6" cy="6" r="1.7"/><circle cx="18.6" cy="18" r="1.7"/><circle cx="4" cy="12" r="1.7"/></svg><span>Map</span></button>
-  </div></div>
+  <button id="gopt" class="goptbtn" type="button" aria-label="Graph options" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4.6 8.4h8.2M17.2 8.4h2.2M4.6 15.6h2.2M11.2 15.6h8.2"/><circle cx="15" cy="8.4" r="2.2"/><circle cx="9" cy="15.6" r="2.2"/></svg></button>
+  <div class="gpop" id="gpop">
+    <div class="gpopl">Show</div>
+    <div class="gseg" id="gseg">
+      <button class="gs on" type="button" data-gm="folders">Folders</button>
+      <button class="gs" type="button" data-gm="notes">Notes</button>
+      <button class="gs" type="button" data-gm="both">Both</button>
+    </div>
+    <div class="gpopl">Style</div>
+    <div class="gseg" id="gsst">
+      <button class="gs on" type="button" data-gst="dots">Dots</button>
+      <button class="gs" type="button" data-gst="map">Map</button>
+    </div>
+    <div class="gleg"><span class="lgf"></span>folder<span class="lgn"></span>note</div>
+  </div>
   <div class="ghint" id="ghint">Pinch to zoom · drag to move · tap a dot to open it</div>
 </div>
 
@@ -105,7 +113,7 @@ try{
       <button class="mrow" id="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M8 11l4 4 4-4M4.5 17.5v1A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-1"/></svg>Save backup file</button>
       <button class="mrow" id="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5A7.5 7.5 0 1 1 6.7 16M4.5 4.8v5.7h5.7"/></svg>Restore from backup</button>
       <button class="mrow" id="fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.6l2 2.2h7.4a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/><path d="M9.5 14h5"/></svg>Manage folders</button>
-      <button class="mrow" id="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>About<span class="mver" id="mver">UI 2.4.2</span></button>
+      <button class="mrow" id="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>About<span class="mver" id="mver">UI 2.4.3</span></button>
       </div>
     </div>
 <div id="abv"><div id="about" role="dialog" aria-label="About My Notes">
@@ -149,8 +157,9 @@ try{
 <div id="fv"><div class="dlg"><h3 id="fh">New folder</h3><input id="fn" maxlength="40" placeholder="Folder name" autocomplete="off"><div class="flab">Colour</div><div id="fcols"></div><div class="flab">Icon</div><div id="ficos"></div><div class="dact"><button class="btn" id="fcancel">Cancel</button><button class="btn" id="fsave">Save</button></div></div></div>
 <div id="pk"><div class="dlg"><h3>Move to folder</h3><div class="plist" id="plist"></div><div class="dact"><button class="btn" id="pcancel">Cancel</button></div></div></div>
 <div id="lkp"><div class="dlg"><h3>Link a note</h3><input id="lkq" placeholder="Search notes" autocomplete="off"><div class="plist" id="lkl"></div><div class="dact"><button class="btn" id="lkx">Close</button></div></div></div>
+<div id="mvf"><div class="dlg" role="dialog" aria-label="Move folder"><h3>Move folder</h3><div class="mvsub" id="mvfs"></div><div class="plist" id="mvfl"></div><div class="dact"><button class="btn" id="mvfc">Cancel</button></div></div></div>
 <div id="fa"><div class="dlg"><h3 id="fah">Folder</h3><div class="dact"><button class="btn" id="farename">Edit</button><button class="btn" id="fadel">Delete</button></div><div class="dact"><button class="btn" id="facancel">Cancel</button></div></div></div>
-<script>var APP_VERSION="2.4.2";</script>
+<script>var APP_VERSION="2.4.3";</script>
 <script src="base.js"></script>
 <script src="folders.js"></script>
 <script src="notes.js"></script>
@@ -372,8 +381,118 @@ try{
 
   /* keep the Android back button closing the picker, not the whole editor */
   var _layerOpen=window.layerOpen,_closeLayers=window.closeLayers;
-  if(typeof _layerOpen==="function")window.layerOpen=function(){var p=G("lkp");if(p&&p.className==="on")return true;return _layerOpen();};
-  if(typeof _closeLayers==="function")window.closeLayers=function(){var p=G("lkp");if(p&&p.className==="on"){p.className="";return;}_closeLayers();};
+  if(typeof _layerOpen==="function")window.layerOpen=function(){var p=G("lkp"),q=G("mvf");if(q&&q.className==="on")return true;if(p&&p.className==="on")return true;return _layerOpen();};
+  if(typeof _closeLayers==="function")window.closeLayers=function(){var q=G("mvf");if(q&&q.className==="on"){q.className="";return;}var p=G("lkp");if(p&&p.className==="on"){p.className="";return;}_closeLayers();};
+})();
+</script>
+<script>
+/* ---------- 2.4.3: long-press a folder to move it, one small button for graph options ---------- */
+(function(){
+  function G(id){return document.getElementById(id);}
+  function dashFolders(){
+    var out=[];
+    try{(function walk(parent){kids(parent).forEach(function(f){out.push(f);if(!dbClosed[f.id])walk(f.id);});})("");}catch(e){}
+    return out;
+  }
+  /* tag every folder card and dashboard row with its folder id */
+  if(typeof window.folderCard==="function"){
+    var ofc=window.folderCard;
+    window.folderCard=function(fo,flat){var el=ofc(fo,flat);try{if(el&&el.setAttribute)el.setAttribute("data-fid",fo.id);}catch(e){}return el;};
+  }
+  if(typeof window.renderFDash==="function"){
+    var orfd=window.renderFDash;
+    window.renderFDash=function(){
+      var fs=dashFolders();
+      orfd();
+      try{var rows=document.querySelectorAll("#dblist .drow");for(var i=0;i<rows.length&&i<fs.length;i++)rows[i].setAttribute("data-fid",fs[i].id);}catch(e){}
+    };
+  }
+
+  /* ---- move sheet ---- */
+  var moving=null;
+  function inside(id,anc){
+    var f=folderById(id),g=0;
+    while(f&&g++<40){if((f.parent||"")===anc)return true;f=f.parent?folderById(f.parent):null;}
+    return false;
+  }
+  function openMove(fid){
+    var f=folderById(fid);if(!f)return;
+    moving=f;
+    G("mvfs").textContent=f.name;
+    var L=G("mvfl");L.textContent="";
+    function item(id,label,depth){
+      var b=document.createElement("button");b.type="button";
+      b.className="pitem"+(((f.parent||"")===id)?" sel":"");
+      b.style.paddingLeft=(10+depth*18)+"px";b.innerHTML=ICON.folder;
+      var s=document.createElement("span");s.textContent=label;b.appendChild(s);
+      b.onclick=function(){doMove(id);};
+      L.appendChild(b);
+    }
+    item("","My Notes (top level)",0);
+    (function walk(parent,depth){
+      if(depth>40)return;
+      kids(parent).forEach(function(c){
+        if(c.id===f.id||inside(c.id,f.id))return;
+        item(c.id,c.name,depth);
+        walk(c.id,depth+1);
+      });
+    })("",1);
+    G("mvf").className="on";
+  }
+  function closeMove(){G("mvf").className="";moving=null;}
+  function doMove(dest){
+    var f=moving;if(!f)return;
+    if(dest===f.id||inside(dest,f.id)){toast("A folder can't go inside itself.");return;}
+    f.parent=dest;f.updated=Date.now();
+    saveFolders();render();
+    try{if(window.renderFDash)renderFDash();}catch(e){}
+    closeMove();toast("Folder moved.");
+  }
+  window.openFolderMove=openMove;
+  G("mvfc").onclick=closeMove;
+  G("mvf").onclick=function(e){if(e.target===this)closeMove();};
+
+  /* ---- long press on a folder card / row ---- */
+  var lp={t:0,el:null,x:0,y:0,fired:false,card:null};
+  function stop(){clearTimeout(lp.t);lp.el=null;}
+  document.addEventListener("pointerdown",function(e){
+    var el=e.target&&e.target.closest?e.target.closest(".fcard[data-fid],.drow[data-fid]"):null;
+    if(!el)return;
+    if(e.target.closest&&e.target.closest(".fmore,.dchev"))return;
+    lp.el=el;lp.x=e.clientX;lp.y=e.clientY;lp.fired=false;
+    clearTimeout(lp.t);
+    lp.t=setTimeout(function(){
+      if(!lp.el)return;
+      lp.fired=true;lp.card=lp.el;
+      try{if(navigator.vibrate)navigator.vibrate(16);}catch(x){}
+      var fid=lp.el.getAttribute("data-fid");
+      openMove(fid);
+    },520);
+  },true);
+  document.addEventListener("pointermove",function(e){
+    if(!lp.el)return;
+    if(Math.abs(e.clientX-lp.x)>10||Math.abs(e.clientY-lp.y)>10)stop();
+  },true);
+  document.addEventListener("pointerup",stop,true);
+  document.addEventListener("pointercancel",stop,true);
+  document.addEventListener("click",function(e){
+    if(!lp.fired)return;
+    var c=lp.card;lp.fired=false;lp.card=null;
+    if(c&&c.contains&&c.contains(e.target)){e.stopPropagation();e.preventDefault();}
+  },true);
+
+  /* ---- graph options popover ---- */
+  var go=G("gopt"),gp=G("gpop");
+  if(go&&gp){
+    go.onclick=function(e){
+      if(e.stopPropagation)e.stopPropagation();
+      var on=!gp.classList.contains("on");
+      if(on)gp.classList.add("on");else gp.classList.remove("on");
+      go.setAttribute("aria-expanded",on?"true":"false");
+    };
+    var cvv=G("gcv");
+    if(cvv)cvv.addEventListener("pointerdown",function(){gp.classList.remove("on");go.setAttribute("aria-expanded","false");});
+  }
 })();
 </script>
 <script>
@@ -386,8 +505,16 @@ try{
   var nodes=[],edges=[],view={x:0,y:0,k:1},built=false;
   var PAL={red:"#e8735a",yellow:"#dcae3a",green:"#54b274",blue:"#588cdc",purple:"#946edc",pink:"#e8749e"};
   var BRANCH=["#e8735a","#588cdc","#54b274","#dcae3a","#946edc","#e8749e","#3fa8a0","#c98a3e"];
-  var MKEY="gmode_v1",SKEY="gstyle_v1",gmode="folders",gstyle="dots";
-  try{var a=localStorage.getItem(MKEY);if(a==="links")gmode="links";}catch(e){}
+  var MKEY="gmode_v1",SKEY="gstyle_v1",gmode="both",gstyle="dots";
+  try{
+    if(!localStorage.getItem("gmode_v2")){
+      var a0=localStorage.getItem(MKEY);
+      if(a0==="links")localStorage.setItem(MKEY,"notes");
+      else if(a0==="folders")localStorage.setItem(MKEY,"both");
+      localStorage.setItem("gmode_v2","1");
+    }
+  }catch(e){}
+  try{var a=localStorage.getItem(MKEY);if(a==="folders"||a==="notes"||a==="both")gmode=a;}catch(e){}
   try{var b=localStorage.getItem(SKEY);if(b==="map")gstyle="map";}catch(e){}
 
   var ROW=32,LBLMAX=166;
@@ -399,6 +526,11 @@ try{
     if(seg){var bs=seg.querySelectorAll(".gs");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-gm")===gmode);}
     if(st){var cs=st.querySelectorAll(".gs");for(var j=0;j<cs.length;j++)cs[j].classList.toggle("on",cs[j].getAttribute("data-gst")===gstyle);}
   }
+  function closePop(){
+    var pp=G("gpop"),bb=G("gopt");
+    if(pp&&pp.classList)pp.classList.remove("on");
+    if(bb)bb.setAttribute("aria-expanded","false");
+  }
   function hintFlash(ms){
     if(!hint)return;
     hint.className="ghint";
@@ -406,11 +538,11 @@ try{
   }
   function setMode(m){
     if(m!==gmode){gmode=m;try{localStorage.setItem(MKEY,m);}catch(e){}}
-    syncSeg();resize();build();fit();draw();hintFlash(2400);
+    syncSeg();closePop();resize();build();fit();draw();hintFlash(2400);
   }
   function setStyle(s){
     if(s!==gstyle){gstyle=s;try{localStorage.setItem(SKEY,s);}catch(e){}}
-    syncSeg();resize();build();fit();draw();hintFlash(2400);
+    syncSeg();closePop();resize();build();fit();draw();hintFlash(2400);
   }
   window.graphSetMode=setMode;window.graphSetStyle=setStyle;
 
@@ -435,21 +567,25 @@ try{
   function build(){
     var ns=[],by={},es=[],i;
     var nts=(window.notes||[]).slice(0,400);
+    var showF=(gmode==="folders"||gmode==="both");
+    var showN=(gmode==="notes"||gmode==="both");
     function noteNode(n){
       var o={id:"n:"+n.id,fid:n.folder||"",x:Math.cos(Math.random()*6.283)*140,y:Math.sin(Math.random()*6.283)*140,vx:0,vy:0,r:5,c:PAL[n.color]||"#8394a8",label:n.title||"Untitled",kind:"n"};
       ns.push(o);by["n:"+n.id]=o;return o;
     }
-    if(gmode==="folders"){
+    if(showF){
       var fs=(window.folders||[]).slice(0,80);
       fs.forEach(function(f){
         var hue=folderHue(f);
         var o={id:"f:"+f.id,fid:f.id,pfid:f.parent||"",x:Math.cos(Math.random()*6.283)*90,y:Math.sin(Math.random()*6.283)*90,vx:0,vy:0,r:8.5,c:"hsl("+((hue%360)+360)%360+" 62% 54%)",label:f.name||"",kind:"f"};
         ns.push(o);by["f:"+f.id]=o;
       });
-      nts.forEach(noteNode);
+    }
+    if(showN)nts.forEach(noteNode);
+    if(showF&&showN){
       nts.forEach(function(n){var a2=by["n:"+n.id],b2=n.folder?by["f:"+n.folder]:null;if(a2&&b2)es.push([a2,b2]);});
-    }else{
-      nts.forEach(noteNode);
+    }
+    if(showN&&!showF){
       var seen={};
       nts.forEach(function(n){
         var a2=by["n:"+n.id];if(!a2)return;
@@ -493,7 +629,7 @@ try{
     var by={},kids={},i;
     nodes.forEach(function(n){by[n.id]=n;kids[n.id]=[];n.par=null;n.bc=n.c;});
     var roots=[],maxDepth=0;
-    if(gmode==="folders"){
+    if(gmode==="folders"||gmode==="both"){
       var folders=[],loose=[],fb={};
       nodes.forEach(function(n){if(n.kind==="f"){folders.push(n);fb[n.fid]=n;}});
       nodes.forEach(function(n){
@@ -638,6 +774,15 @@ try{
   }
   function theme(){return document.documentElement.getAttribute("data-theme")==="dark";}
 
+  function rr(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
+    ctx.closePath();
+  }
   function drawDots(){
     var dark=theme();
     var lc=dark?"rgba(150,180,215,.22)":"rgba(40,70,110,.18)";
@@ -646,20 +791,32 @@ try{
     ctx.beginPath();
     for(var i=0;i<edges.length;i++){ctx.moveTo(edges[i][0].x,edges[i][0].y);ctx.lineTo(edges[i][1].x,edges[i][1].y);}
     ctx.stroke();
+    /* folders are squares, notes stay circles */
     for(i=0;i<nodes.length;i++){
       var p=nodes[i];
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);ctx.fillStyle=p.c;ctx.fill();
+      if(p.kind==="f"){
+        var sz=p.r*2.1;
+        rr(p.x-sz/2,p.y-sz/2,sz,sz,sz*0.3);
+        ctx.fillStyle=p.c;ctx.fill();
+      }else{
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);ctx.fillStyle=p.c;ctx.fill();
+      }
     }
+    for(i=0;i<nodes.length;i++)nodes[i].lr=null;
     if(view.k>=0.62){
       ctx.fillStyle=tc;ctx.textAlign="left";ctx.textBaseline="top";
       var fs=(view.k>=1.4?10.5:11.5)/view.k;
-      ctx.font="600 "+fs+"px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif";
       var boxes=[],minK=0.68;
       for(i=0;i<nodes.length;i++){
-        var q=nodes[i];if(q.kind!=="f"&&view.k<minK)continue;
+        var q=nodes[i];
+        if(q.kind!=="f"&&view.k<minK)continue;
         if(!q.label)continue;
+        var isF=(q.kind==="f");
+        ctx.font=(isF?"700 ":"600 ")+fs+"px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif";
         var tw=ctx.measureText(q.label).width,th=fs*1.15;
-        var twPx=tw*view.k,sx=W/2+view.x+q.x*view.k;
+        var twPx=tw*view.k,sx=W/2+view.x+q.x*view.k,sy=H/2+view.y+q.y*view.k;
+        /* a word whose node has left the screen goes with it instead of hugging the edge */
+        if(sx<-8||sx>W+8||sy<-8||sy>H+8)continue;
         var startPx=sx-twPx/2,lim=W-6-twPx;
         if(startPx<6)startPx=6;
         if(startPx>lim)startPx=lim;
@@ -670,7 +827,9 @@ try{
         }
         if(hit)continue;
         boxes.push([bx,by,bx+tw,by+th]);
-        ctx.fillText(q.label,bx,q.y+q.r+3/view.k);
+        q.lr=[bx-2,by,bx+tw+2,by+th];
+        ctx.fillStyle=tc;
+        ctx.fillText(q.label,bx,by);
       }
     }
   }
@@ -696,24 +855,32 @@ try{
       }
     }
     ctx.globalAlpha=1;
-    /* dots */
+    /* folders are squares, notes stay circles */
     for(i=0;i<nodes.length;i++){
       var p=nodes[i];
       var r=p.par?3.4:4.6;
-      ctx.beginPath();ctx.arc(p.x,p.y,r,0,6.2832);
-      ctx.fillStyle=p.bc||p.c;ctx.fill();
+      ctx.fillStyle=p.bc||p.c;
+      if(p.kind==="f"){
+        var sz=r*2.15;
+        rr(p.x-sz/2,p.y-sz/2,sz,sz,sz*0.3);ctx.fill();
+      }else{
+        ctx.beginPath();ctx.arc(p.x,p.y,r,0,6.2832);ctx.fill();
+      }
     }
     /* labels: constant screen size, truncated to the column */
     var px=12;
     ctx.textAlign="left";ctx.textBaseline="middle";
     for(i=0;i<nodes.length;i++){
-      var q2=nodes[i];
+      var q2=nodes[i];q2.lr=null;
       if(!q2.label)continue;
-      ctx.font="600 "+px+"px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif";
+      var bold=(q2.kind==="f"||!q2.par);
+      ctx.font=(bold?"700 ":"600 ")+px+"px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif";
       var t=label(q2.label,Math.max(40,(q2.avail||150)-18));
-      ctx.fillStyle=(q2.kind==="f"||!q2.par)?(dark?"#e8f0fa":"#16233a"):(q2.bc||dim);
-      ctx.font=((q2.kind==="f"||!q2.par)?"700 ":"600 ")+px+"px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif";
-      ctx.fillText(t,q2.x+9.5,q2.y+0.5);
+      ctx.fillStyle=bold?(dark?"#e8f0fa":"#16233a"):(q2.bc||dim);
+      var lx=q2.x+9.5,ly=q2.y+0.5;
+      ctx.fillText(t,lx,ly);
+      var lw=ctx.measureText(t).width;
+      q2.lr=[lx-3,ly-8,lx+lw+3,ly+8];
     }
   }
 
@@ -726,7 +893,7 @@ try{
       ctx.fillStyle=dark?"rgba(226,236,248,.5)":"rgba(24,38,58,.45)";
       ctx.textAlign="center";ctx.textBaseline="middle";
       ctx.font="600 13px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif";
-      ctx.fillText(gmode==="links"?"No notes yet":"No notes or folders yet",W/2,H/2);
+      ctx.fillText(gmode==="folders"?"No folders yet":(gmode==="notes"?"No notes yet":"No notes or folders yet"),W/2,H/2);
       return;
     }
     ctx.save();
@@ -750,22 +917,28 @@ try{
   var ptrs={},pinch=0,tap=null;
 
   function pick(sx,sy){
-    var wx=(sx-W/2-view.x)/view.k,wy=(sy-H/2-view.y)/view.k,best=null,bd=1e9,i;
+    var wx=(sx-W/2-view.x)/view.k,wy=(sy-H/2-view.y)/view.k,i,d,p;
+    var best=null,bd=1e9;
+    /* 1) a tap on or right beside a dot always wins, nearest first */
     for(i=0;i<nodes.length;i++){
-      var p=nodes[i],dx=p.x-wx,dy=p.y-wy,d=Math.sqrt(dx*dx+dy*dy);
-      var hit=Math.max(p.r,15/view.k);
-      if(d<hit&&d<bd){bd=d;best=p;}
+      p=nodes[i];
+      d=Math.sqrt((p.x-wx)*(p.x-wx)+(p.y-wy)*(p.y-wy));
+      var rad=Math.max(p.r*1.3,10/view.k);
+      if(d<rad&&d<bd){bd=d;best=p;}
     }
     if(best)return best;
-    if(gstyle==="map"){
-      var half=Math.max(11,9/view.k);
-      for(i=0;i<nodes.length;i++){
-        var q=nodes[i];
-        var lw=(q.avail||LBLMAX);
-        if(wx>q.x-2&&wx<q.x+lw&&wy>q.y-half&&wy<q.y+half){return q;}
+    /* 2) otherwise the label actually under the finger, never a neighbour's */
+    var best2=null,bd2=1e9;
+    for(i=0;i<nodes.length;i++){
+      p=nodes[i];
+      if(!p.lr)continue;
+      var r=p.lr;
+      if(wx>=r[0]&&wx<=r[2]&&wy>=r[1]&&wy<=r[3]){
+        d=Math.sqrt((p.x-wx)*(p.x-wx)+(p.y-wy)*(p.y-wy));
+        if(d<bd2){bd2=d;best2=p;}
       }
     }
-    return null;
+    return best2;
   }
   function openNode(p){
     if(p.kind==="f"){
