@@ -66,7 +66,7 @@ try{
 <div id="toast"></div>
 <div id="graphv">
   <div class="mapbox">
-    <div class="mapico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.2" r="2.3"/><circle cx="4.8" cy="18.2" r="2.3"/><circle cx="19.2" cy="18.2" r="2.3"/><path d="M10.8 7.3l-4.6 8.8M13.2 7.3l4.6 8.8M7.1 18.2h9.8"/></svg></div>
+    <div class="mapico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="4.4" r="1.7"/><circle cx="5.1" cy="17.3" r="1.7"/><circle cx="18.9" cy="17.3" r="1.7"/><path d="M12 9.6V6.1M10.2 13.9l-3.2 2.1M13.8 13.9l3.2 2.1"/></svg></div>
     <h2>Graph view</h2>
     <p>Coming soon</p>
   </div>
@@ -75,16 +75,16 @@ try{
 <nav class="bnav" id="bnav" aria-label="Sections">
   <span class="bind" id="bind"></span>
   <button class="bn on" id="bnNotes" aria-label="Notes">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="4.5"/><path d="M7.5 9.5h9M7.5 13.5h6"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.9h6.9l4.5 4.5v11.7a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V6.3a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M13.4 3.9v4.6h4.6"/><path d="M8.3 12.6h7.2M8.3 16.1h4.7"/></svg>
   </button>
   <button class="bn" id="bnFolders" aria-label="Folders">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.6l2 2.2h7.4a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.7 8.2a2.6 2.6 0 0 1 2.6-2.6h2.8c.6 0 1.2.2 1.6.6l1.2 1.1c.4.4 1 .6 1.6.6h4.2a2.6 2.6 0 0 1 2.6 2.6v6.9a2.6 2.6 0 0 1-2.6 2.6H6.3a2.6 2.6 0 0 1-2.6-2.6V8.2z"/></svg>
   </button>
   <button class="bn" id="bnGraph" aria-label="Graph">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.2" r="2.3"/><circle cx="4.8" cy="18.2" r="2.3"/><circle cx="19.2" cy="18.2" r="2.3"/><path d="M10.8 7.3l-4.6 8.8M13.2 7.3l4.6 8.8M7.1 18.2h9.8"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="4.4" r="1.7"/><circle cx="5.1" cy="17.3" r="1.7"/><circle cx="18.9" cy="17.3" r="1.7"/><path d="M12 9.6V6.1M10.2 13.9l-3.2 2.1M13.8 13.9l3.2 2.1"/></svg>
   </button>
   <button class="bn" id="bnMore" aria-label="More">
-    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.4" cy="12" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="18.6" cy="12" r="1.85"/></svg>
   </button>
 </nav>
 
@@ -138,5 +138,87 @@ try{
 <script src="folders.js"></script>
 <script src="notes.js"></script>
 <script src="app.js"></script>
+<script>
+/* bottom navigation + More page + Graph page: kept here so index.html and app.css are the only files that change */
+(function(){
+  function G(id){return document.getElementById(id);}
+  var navIdx=0,navFirst=true;
+  function setNav(i){
+    navIdx=i;
+    var bn=G("bnav"),b=G("bind");
+    if(!bn||!b)return;
+    var btns=bn.querySelectorAll(".bn");
+    for(var k=0;k<btns.length;k++)btns[k].classList.toggle("on",k===i);
+    var btn=btns[i];if(!btn)return;
+    if(navFirst)b.style.transition="none";
+    b.style.width=btn.offsetWidth+"px";
+    b.style.transform="translateX("+btn.offsetLeft+"px)";
+    if(navFirst){void b.offsetWidth;b.style.transition="";navFirst=false;}
+  }
+  window.setNav=setNav;
+  function searchExp(on){var r=G("srow");if(!r)return;if(on)r.classList.add("exp");else r.classList.remove("exp");}
+  function closeMenu(){G("mp").className="";}
+  function closeGraph(){G("graphv").className="";}
+  window.closeMenu=closeMenu;
+  function openGraph(){
+    closeMenu();
+    if(G("fdb").className==="on"&&window.closeFDash)closeFDash();
+    G("graphv").className="on";
+    setNav(2);
+  }
+  G("bnNotes").onclick=function(e){
+    if(e&&e.stopPropagation)e.stopPropagation();
+    closeMenu();closeGraph();
+    if(G("fdb").className==="on"&&window.closeFDash)closeFDash();
+    window.showTrash=false;
+    if(window.curFolder&&window.goFolder)goFolder("");
+    setNav(0);
+    if(window.render)render();
+  };
+  G("bnFolders").onclick=function(e){
+    if(e&&e.stopPropagation)e.stopPropagation();
+    closeMenu();closeGraph();
+    if(window.openFDash)openFDash();
+    setNav(1);
+  };
+  G("bnGraph").onclick=function(e){if(e&&e.stopPropagation)e.stopPropagation();openGraph();};
+  G("bnMore").onclick=function(e){
+    if(e&&e.stopPropagation)e.stopPropagation();
+    if(G("mp").className==="on"){closeMenu();setNav(0);return;}
+    closeGraph();
+    if(G("fdb").className==="on"&&window.closeFDash)closeFDash();
+    G("mp").className="on";
+    setNav(3);
+  };
+  G("morex").onclick=function(){closeMenu();setNav(0);};
+  G("mTrash").onclick=function(){closeMenu();var t=G("tr");if(t&&t.onclick)t.onclick();};
+  G("mTheme").onclick=function(){closeMenu();if(window.toggleTheme)toggleTheme(window.innerWidth-46,86);};
+  var q=G("q");
+  q.addEventListener("focus",function(){searchExp(true);});
+  q.addEventListener("blur",function(){if(!q.value.trim())searchExp(false);});
+  G("qc").onclick=function(){q.value="";searchExp(false);q.blur();if(window.render)render();};
+  function syncChrome(){
+    var t=!!window.showTrash,s=G("srow"),vt=G("vt"),nf=G("nf"),ad=G("add"),pb=G("pathbar");
+    if(pb)pb.style.display=(t||window.curFolder||(G("q").value||"").trim())?"flex":"none";
+    if(s)s.style.display=t?"none":"flex";
+    if(vt)vt.style.display=t?"none":"flex";
+    if(nf)nf.style.display=t?"none":"flex";
+    if(ad)ad.style.display=t?"none":"flex";
+  }
+  /* keep the active bubble in step with whichever page is open */
+  document.addEventListener("click",function(){
+    setTimeout(function(){
+      syncChrome();
+      var i=0;
+      if(G("mp").className==="on")i=3;
+      else if(G("graphv").className==="on")i=2;
+      else if(G("fdb").className==="on")i=1;
+      if(i!==navIdx)setNav(i);
+    },0);
+  },true);
+  window.addEventListener("resize",function(){setNav(navIdx);});
+  setNav(0);syncChrome();
+})();
+</script>
 </body>
 </html>
