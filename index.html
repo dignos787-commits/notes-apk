@@ -71,11 +71,8 @@ try{
 <input id="fi" type="file" hidden>
 <div id="toast"></div>
 <div id="graphv">
-  <div class="mapbox">
-    <div class="mapico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="4.4" r="1.7"/><circle cx="5.1" cy="17.3" r="1.7"/><circle cx="18.9" cy="17.3" r="1.7"/><path d="M12 9.6V6.1M10.2 13.9l-3.2 2.1M13.8 13.9l3.2 2.1"/></svg></div>
-    <h2>Graph view</h2>
-    <p>Coming soon</p>
-  </div>
+  <canvas id="gcv"></canvas>
+  <div class="ghint" id="ghint">Pinch to zoom · drag to move · double tap to fit</div>
 </div>
 
 <nav class="bnav" id="bnav" aria-label="Sections">
@@ -101,7 +98,7 @@ try{
       <button class="mrow" id="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M8 11l4 4 4-4M4.5 17.5v1A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-1"/></svg>Save backup file</button>
       <button class="mrow" id="rs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5A7.5 7.5 0 1 1 6.7 16M4.5 4.8v5.7h5.7"/></svg>Restore from backup</button>
       <button class="mrow" id="fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.6l2 2.2h7.4a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/><path d="M9.5 14h5"/></svg>Manage folders</button>
-      <button class="mrow" id="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>About<span class="mver" id="mver">UI 2.3.2</span></button>
+      <button class="mrow" id="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></svg>About<span class="mver" id="mver">UI 2.4.0</span></button>
       </div>
     </div>
 <div id="abv"><div id="about" role="dialog" aria-label="About My Notes">
@@ -130,15 +127,14 @@ try{
   </div>
 </div></div>
 <div id="fdb"><div class="dbp">
-  <div class="dbh"><h3>Folders</h3><button class="dbx" id="fdbx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dbh"><h3>Folders</h3><button class="dbnew" id="fdbnew" aria-label="Create folder" title="Create folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.6l2 2.2h7.4a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5z"/><path d="M12 11v5M9.5 13.5h5"/></svg></button><button class="dbx" id="fdbx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dbsum" id="dbsum"></div>
   <div class="dblist" id="dblist"></div>
-  <button class="dbnew" id="fdbnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></svg>Create folder</button>
 </div></div>
 <div id="fv"><div class="dlg"><h3 id="fh">New folder</h3><input id="fn" maxlength="40" placeholder="Folder name" autocomplete="off"><div class="flab">Colour</div><div id="fcols"></div><div class="flab">Icon</div><div id="ficos"></div><div class="dact"><button class="btn" id="fcancel">Cancel</button><button class="btn" id="fsave">Save</button></div></div></div>
 <div id="pk"><div class="dlg"><h3>Move to folder</h3><div class="plist" id="plist"></div><div class="dact"><button class="btn" id="pcancel">Cancel</button></div></div></div>
 <div id="fa"><div class="dlg"><h3 id="fah">Folder</h3><div class="dact"><button class="btn" id="farename">Edit</button><button class="btn" id="fadel">Delete</button></div><div class="dact"><button class="btn" id="facancel">Cancel</button></div></div></div>
-<script>var APP_VERSION="2.3.2";</script>
+<script>var APP_VERSION="2.4.0";</script>
 <script src="base.js"></script>
 <script src="folders.js"></script>
 <script src="notes.js"></script>
@@ -170,6 +166,7 @@ try{
     if(G("fdb").className==="on"&&window.closeFDash)closeFDash();
     G("graphv").className="on";
     setNav(2);
+    if(window.graphOpen)graphOpen();
   }
   G("bnNotes").onclick=function(e){
     if(e&&e.stopPropagation)e.stopPropagation();
@@ -261,6 +258,146 @@ try{
   },true);
   window.addEventListener("resize",function(){setNav(navIdx);});
   setNav(0);syncChrome();
+})();
+</script>
+
+<script>
+/* ---------- graph view: notes as a constellation you can zoom and pan ---------- */
+(function(){
+  function G(id){return document.getElementById(id);}
+  var cv=G("gcv"),gv=G("graphv"),hint=G("ghint");
+  if(!cv||!gv)return;
+  var ctx=cv.getContext("2d"),W=0,H=0,DPR=1;
+  var nodes=[],edges=[],view={x:0,y:0,k:1},built=false;
+  var PAL={red:"#e8735a",yellow:"#dcae3a",green:"#54b274",blue:"#588cdc",purple:"#946edc",pink:"#e8749e"};
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=cv.clientWidth||gv.clientWidth||window.innerWidth;
+    H=cv.clientHeight||gv.clientHeight||window.innerHeight;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  }
+  function build(){
+    var ns=[],by={},fs=(window.folders||[]).slice(0,80),nts=(window.notes||[]).slice(0,400);
+    fs.forEach(function(f){
+      var hue=parseInt(f.color,10);if(isNaN(hue))hue=210;
+      var o={id:"f:"+f.id,x:Math.cos(Math.random()*6.283)*90,y:Math.sin(Math.random()*6.283)*90,vx:0,vy:0,r:8.5,c:"hsl("+((hue%360)+360)%360+" 60% 56%)",label:f.name||"",kind:"f"};
+      ns.push(o);by["f:"+f.id]=o;
+    });
+    nts.forEach(function(n){
+      var o={id:"n:"+n.id,x:Math.cos(Math.random()*6.283)*140,y:Math.sin(Math.random()*6.283)*140,vx:0,vy:0,r:5,c:PAL[n.color]||"#8394a8",label:n.title||"Untitled",kind:"n"};
+      ns.push(o);by["n:"+n.id]=o;
+    });
+    var es=[];
+    nts.forEach(function(n){var a=by["n:"+n.id],b=n.folder?by["f:"+n.folder]:null;if(a&&b)es.push([a,b]);});
+    nodes=ns;edges=es;
+    if(!nodes.length)return;
+    var i,j,a,b,dx,dy,d,f;
+    for(var it=0;it<150;it++){
+      for(i=0;i<nodes.length;i++){nodes[i].vx*=0.82;nodes[i].vy*=0.82;}
+      for(i=0;i<nodes.length;i++)for(j=i+1;j<nodes.length;j++){
+        a=nodes[i];b=nodes[j];dx=b.x-a.x;dy=b.y-a.y;d=Math.sqrt(dx*dx+dy*dy)||0.01;
+        if(d<240){f=(240-d)/d*0.042;a.vx-=dx*f;a.vy-=dy*f;b.vx+=dx*f;b.vy+=dy*f;}
+      }
+      for(i=0;i<edges.length;i++){
+        a=edges[i][0];b=edges[i][1];dx=b.x-a.x;dy=b.y-a.y;d=Math.sqrt(dx*dx+dy*dy)||0.01;
+        f=(d-78)/d*0.06;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;
+      }
+      for(i=0;i<nodes.length;i++){a=nodes[i];a.vx-=a.x*0.0018;a.vy-=a.y*0.0018;a.x+=a.vx;a.y+=a.vy;}
+    }
+    /* squeeze the finished layout into a comfortable world box */
+    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    for(i=0;i<nodes.length;i++){var q=nodes[i];if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y;}
+    var w=Math.max(x1-x0,1),hh=Math.max(y1-y0,1),sc=340/Math.max(w,hh),mx=(x0+x1)/2,my=(y0+y1)/2;
+    for(i=0;i<nodes.length;i++){nodes[i].x=(nodes[i].x-mx)*sc;nodes[i].y=(nodes[i].y-my)*sc;}
+    built=true;
+  }
+  function fit(){
+    if(!nodes.length){view={x:0,y:0,k:1};return;}
+    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,i,p;
+    for(i=0;i<nodes.length;i++){p=nodes[i];if(p.x<x0)x0=p.x;if(p.x>x1)x1=p.x;if(p.y<y0)y0=p.y;if(p.y>y1)y1=p.y;}
+    var w=Math.max(x1-x0,40),hgt=Math.max(y1-y0,40);
+    var k=Math.min((W-110)/w,(H-240)/hgt,1.6);
+    view.k=Math.max(0.12,Math.min(k,1.6));
+    view.x=-((x0+x1)/2)*view.k;
+    view.y=-((y0+y1)/2)*view.k;
+  }
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+  function draw(){
+    if(!W||!H)return;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    var lc=dark?"rgba(150,180,215,.22)":"rgba(40,70,110,.18)";
+    var tc=dark?"rgba(226,236,248,.92)":"rgba(24,38,58,.88)";
+    ctx.save();
+    ctx.translate(W/2+view.x,H/2+view.y);
+    ctx.scale(view.k,view.k);
+    ctx.strokeStyle=lc;ctx.lineWidth=1/view.k;ctx.globalAlpha=1;
+    ctx.beginPath();
+    for(var i=0;i<edges.length;i++){ctx.moveTo(edges[i][0].x,edges[i][0].y);ctx.lineTo(edges[i][1].x,edges[i][1].y);}
+    ctx.stroke();
+    for(i=0;i<nodes.length;i++){
+      var p=nodes[i],r=p.r*(p.kind==="f"?1:1);
+      ctx.beginPath();ctx.arc(p.x,p.y,r,0,6.2832);ctx.fillStyle=p.c;ctx.fill();
+    }
+    if(view.k>=0.62){
+      ctx.fillStyle=tc;ctx.textAlign="center";ctx.textBaseline="top";
+      var fs=(view.k>=1.4?10.5:11.5)/view.k;
+      ctx.font="600 "+fs+"px -apple-system,system-ui,'Segoe UI',Roboto,sans-serif";
+      var boxes=[];
+      for(i=0;i<nodes.length;i++){
+        var q=nodes[i];if(q.kind!=="f"&&view.k<0.95)continue;
+        if(!q.label)continue;
+        var tw=ctx.measureText(q.label).width,th=fs*1.15;
+        var bx=q.x-tw/2,by=q.y+q.r+3/view.k,hit=false;
+        for(var z=0;z<boxes.length;z++){
+          var o=boxes[z];
+          if(bx<o[2]&&bx+tw>o[0]&&by<o[3]&&by+th>o[1]){hit=true;break;}
+        }
+        if(hit)continue;
+        boxes.push([bx,by,bx+tw,by+th]);
+        ctx.fillText(q.label,q.x,q.y+q.r+3/view.k);
+      }
+    }
+    ctx.restore();
+  }
+  function clampK(k){return Math.max(0.12,Math.min(3,k));}
+  function zoomAt(cx,cy,f){
+    var k2=clampK(view.k*f);if(k2===view.k)return;
+    var wx=(cx-W/2-view.x)/view.k,wy=(cy-H/2-view.y)/view.k;
+    view.k=k2;view.x=cx-W/2-wx*k2;view.y=cy-H/2-wy*k2;draw();
+  }
+  function open(){
+    resize();build();fit();draw();
+    if(hint){hint.className="ghint";setTimeout(function(){if(hint)hint.className="ghint off";},3800);}
+  }
+  window.graphOpen=open;
+  window.addEventListener("resize",function(){if(gv.className==="on"){resize();fit();draw();}});
+
+  var ptrs={},pinch=0;
+  function pdist(){var k=Object.keys(ptrs);if(k.length<2)return 0;var a=ptrs[k[0]],b=ptrs[k[1]];return Math.hypot(a.x-b.x,a.y-b.y);}
+  function pmid(){var k=Object.keys(ptrs);var a=ptrs[k[0]],b=ptrs[k[1]];var r=cv.getBoundingClientRect();return{x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top};}
+  cv.addEventListener("pointerdown",function(e){
+    try{cv.setPointerCapture(e.pointerId);}catch(x){}
+    ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(Object.keys(ptrs).length===2)pinch=pdist();
+  });
+  cv.addEventListener("pointermove",function(e){
+    var p=ptrs[e.pointerId];if(!p)return;
+    var n=Object.keys(ptrs).length;
+    if(n===1){view.x+=e.clientX-p.x;view.y+=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;draw();}
+    else if(n===2){
+      p.x=e.clientX;p.y=e.clientY;
+      var d=pdist();
+      if(pinch>0&&d>0){var m=pmid();zoomAt(m.x,m.y,d/pinch);}
+      pinch=d;
+    }
+  });
+  function up(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=0;}
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",up);
+  cv.addEventListener("wheel",function(e){e.preventDefault();var r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.12:1/1.12);},{passive:false});
+  cv.addEventListener("dblclick",function(){fit();draw();});
 })();
 </script>
 </body>
