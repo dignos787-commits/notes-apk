@@ -533,21 +533,16 @@ main{padding:4px 12px 154px}
 /* the bottom bar is the only way between pages: no × on Folders / More */
 #morex,#fdbx{display:none!important}
 
-/* view toggle + new folder live at the bottom right, just above the + button */
-#qk{
-  position:fixed;right:18px;bottom:calc(172px + env(safe-area-inset-bottom,0px));z-index:6;
-  display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;
-  background:var(--panel);border:1px solid var(--line);
-  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
-  box-shadow:var(--sh-md),inset 0 1px 0 rgba(255,255,255,.45);
-}
-#qk #vt,#qk #nf{
-  flex:0 0 40px;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;
-  background:transparent;box-shadow:none;color:var(--accent);
+/* view toggle + new folder sit in the band between the folders and the notes */
+#qk{display:none!important}
+.qkrow{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-8px 2px 8px}
+.qkrow button{
+  flex:0 0 40px;width:40px;height:40px;margin:0;padding:0;border-radius:14px;
+  border:1px solid var(--card-brd);background:var(--card);box-shadow:var(--sh-sm);color:var(--accent);
   display:flex;align-items:center;justify-content:center;
 }
-#qk #vt svg,#qk #nf svg{width:19px;height:19px}
-#qk #vt:active,#qk #nf:active{transform:scale(.92);background:var(--accent-soft)}
+.qkrow button svg{width:19px;height:19px}
+.qkrow button:active{transform:scale(.92)}
 #add{z-index:6}
 
 /* nothing scrolls visibly under the bar */
@@ -562,3 +557,16 @@ body.editing .bnav,body.editing #add,body.editing #qk{display:none!important}
 
 main{padding-bottom:150px}
 .dbp{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+
+/* --- 2.3.2: theme toggle in the header, no Manage link --- */
+#thb{
+  margin-left:auto;flex:0 0 40px;width:40px;height:40px;padding:0;border-radius:14px;
+  border:1px solid var(--card-brd);background:var(--card);box-shadow:var(--sh-sm);
+  color:var(--accent);display:flex;align-items:center;justify-content:center;
+}
+#thb svg{width:20px;height:20px}
+#thb:active{transform:scale(.92)}
+#thb .i-sun{display:none}
+:root[data-theme="dark"] #thb .i-moon{display:none}
+:root[data-theme="dark"] #thb .i-sun{display:block}
+.sectlink{display:none!important}
