@@ -75,7 +75,12 @@ function chrome(){
   $("navHome").className="ri"+(isT?"":" on");
   $("tr").className="ri"+(isT?" on":"");
   var searching=$("q").value.trim()!=="";
-  $("pathbar").style.display=(isT||searching)?"none":"flex";
+  $("pathbar").style.display=(isT||searching||!inF)?"none":"flex";
+  $("srow").style.display=isT?"none":"flex";
+  $("vt").style.display=isT?"none":"flex";
+  $("nf").style.display=isT?"none":"flex";
+  $("add").style.display=isT?"none":"flex";
+  if(isT&&$("srow").classList.contains("exp")){$("srow").classList.remove("exp");$("q").value="";}
   if(!isT&&!searching){drawPath();$("path").style.display=inF?"flex":"none";}
 }
 function render(){
