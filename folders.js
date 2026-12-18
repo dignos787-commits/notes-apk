@@ -147,8 +147,10 @@ function buildPicker(){
     kids(parent).forEach(function(f){item(f.id,f.name,depth);walk(f.id,depth+1);});
   })("",1);
 }
-function layerOpen(){return !!cur||$("abv").className==="on"||$("fv").className==="on"||$("pk").className==="on"||$("fa").className==="on"||$("fdb").className==="on";}
+function layerOpen(){return !!cur||($("graphv")&&$("graphv").className==="on")||($("mp")&&$("mp").className==="on")||$("abv").className==="on"||$("fv").className==="on"||$("pk").className==="on"||$("fa").className==="on"||$("fdb").className==="on";}
 function closeLayers(){
+  if($("mp")&&$("mp").className==="on"){closeMenu();return;}
+  if($("graphv")&&$("graphv").className==="on"){closeGraph();return;}
   if($("fdb").className==="on"){closeFDash();return;}
   if($("fa").className==="on"){closeFA();return;}
   if($("pk").className==="on"){$("pk").className="";return;}
@@ -227,8 +229,8 @@ function renderFDash(){
   })("",0);
   if(!any){var e=document.createElement("div");e.className="dempty";e.textContent="No folders yet. Create one below.";L.appendChild(e);}
 }
-function openFDash(){$("mp").classList.remove("on");$("menu").className="ri";renderFDash();$("fdb").className="on";}
-function closeFDash(){$("fdb").className="";}
+function openFDash(){$("mp").classList.remove("on");$("menu").className="ri";renderFDash();$("fdb").className="on";if(window.setNav)setNav(1);}
+function closeFDash(){$("fdb").className="";if(window.setNav)setNav(0);}
 $("fdbx").onclick=closeFDash;
 $("fdb").onclick=function(e){if(e.target===this)closeFDash();};
 $("fdbnew").onclick=function(){closeFDash();openFDlg("new",null);};
