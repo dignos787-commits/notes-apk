@@ -1,6 +1,6 @@
 {
-  "appId": "com.sabir.mynotes",
-  "appName": "My Notes",
+  "appId": "padivu.notes",
+  "appName": "Padivu",
   "webDir": "www",
   "backgroundColor": "#0a0e14",
   "plugins": {
