@@ -50,7 +50,7 @@ function drawPath(){
     var b=document.createElement("button");b.textContent=label;if(here)b.className="here";
     b.onclick=function(){goFolder(id);};P.appendChild(b);
   }
-  seg("","My Notes",!curFolder);
+  seg("","Home",!curFolder);
   chain.forEach(function(f,i){
     var s=document.createElement("i");s.textContent="\u203a";P.appendChild(s);
     seg(f.id,f.name,i===chain.length-1);
@@ -71,7 +71,7 @@ function folderCard(fo,flat){
   var nm=document.createElement("div");nm.className="fname";nm.textContent=fo.name;nm.title=fo.name;
   var sb=document.createElement("div");sb.className="fsub";
   var cnt=dbCount(fo.id);
-  sb.textContent=flat?(fo.parent?pathText(fo.parent):"My Notes"):(cnt+(cnt===1?" note":" notes"));
+  sb.textContent=flat?(fo.parent?pathText(fo.parent):"Home"):(cnt+(cnt===1?" note":" notes"));
   m.appendChild(nm);m.appendChild(sb);
   var more=document.createElement("button");more.className="fmore";more.type="button";more.setAttribute("aria-label","Folder options");
   more.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
@@ -141,7 +141,7 @@ function buildPicker(){
     b.onclick=function(){cur.folder=id;paintEd();$("pk").className="";};
     L.appendChild(b);
   }
-  item("","My Notes (top level)",0);
+  item("","Home (top level)",0);
   (function walk(parent,depth){
     if(depth>40)return;
     kids(parent).forEach(function(f){item(f.id,f.name,depth);walk(f.id,depth+1);});
@@ -235,3 +235,4 @@ $("fdbx").onclick=closeFDash;
 $("fdb").onclick=function(e){if(e.target===this)closeFDash();};
 $("fdbnew").onclick=function(){closeFDash();openFDlg("new",null);};
 $("fm").onclick=openFDash;
+
