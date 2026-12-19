@@ -68,7 +68,7 @@ function section(label,arr,root){
 }
 function chrome(){
   var isT=showTrash,fo=folderById(curFolder),inF=!isT&&!!fo;
-  document.querySelector("h1").textContent=isT?"Trash":(inF?fo.name:"My Notes");
+  document.querySelector("h1").textContent=isT?"Trash":(inF?fo.name:"Padivu");
   $("hico").className="hico "+(isT?"trash":"notes");
   $("hico").innerHTML=isT?ICO_HEAD.trash:(inF?ICON.folder:ICO_HEAD.notes);
   $("sub").textContent=isT?"Deleted items":(inF?"Folder":"Library");
@@ -118,7 +118,7 @@ function render(){
 }
 function paintEd(){
   $("sheet").dataset.c=cur.color||auto(cur.id);
-  var mvf=cur.folder?folderById(cur.folder):null;$("mv").querySelector("span").textContent=mvf?mvf.name:"My Notes";$("mv").title=mvf?pathText(cur.folder):"My Notes";
+  var mvf=cur.folder?folderById(cur.folder):null;$("mv").querySelector("span").textContent=mvf?mvf.name:"Home";$("mv").title=mvf?pathText(cur.folder):"Home";
   $("pin").className="btn"+(cur.pinned?" on":"");
   $("pin").querySelector("span").textContent=cur.pinned?"Pinned":"Pin";
   Array.prototype.forEach.call($("cols").children,function(d,i){d.className="dot"+(COLORS[i]===(cur.color||"")?" sel":"");});
@@ -134,10 +134,11 @@ function closeEd(keep){
   var i=notes.findIndex(function(n){return n.id===cur.id;});
   if(keep&&(t||b.trim())){
     var changed=i<0||notes[i].title!==t||notes[i].body!==b||notes[i].color!==cur.color||notes[i].pinned!==cur.pinned||(notes[i].folder||"")!==(cur.folder||"");
-    var movedTo=(i>-1&&(notes[i].folder||"")!==(cur.folder||""))?(cur.folder?(folderById(cur.folder)||{name:"My Notes"}).name:"My Notes"):null;
+    var movedTo=(i>-1&&(notes[i].folder||"")!==(cur.folder||""))?(cur.folder?(folderById(cur.folder)||{name:"Home"}).name:"Home"):null;
     var o={id:cur.id,title:t,body:b,color:cur.color,pinned:cur.pinned,folder:cur.folder||"",updated:changed?Date.now():notes[i].updated};
     if(i<0)notes.push(o);else notes[i]=o;
     if(movedTo)setTimeout(function(){toast("Moved to "+movedTo+".");},60);
   }else if(i>-1){notes.splice(i,1);}
   save();cur=null;$("ov").className="";render();
 }
+
