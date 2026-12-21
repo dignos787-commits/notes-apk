@@ -68,7 +68,7 @@ function section(label,arr,root){
 }
 function chrome(){
   var isT=showTrash,fo=folderById(curFolder),inF=!isT&&!!fo;
-  document.querySelector("h1").textContent=isT?"Trash":(inF?fo.name:"Padivu");
+  document.querySelector("h1").textContent=isT?"Trash":(inF?fo.name:"Inkless");
   $("hico").className="hico "+(isT?"trash":"notes");
   $("hico").innerHTML=isT?ICO_HEAD.trash:(inF?ICON.folder:ICO_HEAD.notes);
   $("sub").textContent=isT?"Deleted items":(inF?"Folder":"Library");
