@@ -1,6 +1,6 @@
 {
-  "appId": "padivu.notes",
-  "appName": "Padivu",
+  "appId": "inkless.notes",
+  "appName": "Inkless",
   "webDir": "www",
   "backgroundColor": "#0a0e14",
   "plugins": {
