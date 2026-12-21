@@ -14,22 +14,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Create signing key (first time only)
-        run: |
-          if [ ! -f debug.keystore ]; then
-            keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-            git config user.name "github-actions"
-            git config user.email "actions@github.com"
-            git add debug.keystore
-            git commit -m "Add signing key"
-            git push
-          fi
-      - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
       - run: mkdir -p www && cp index.html app.css *.js www/
       - name: Single-file preview for quick testing
         continue-on-error: true
         run: |
-          cat > inline.js <<'EOF'
+          cat > inline.js <<'INLINE'
           const fs = require("fs");
           let h = fs.readFileSync("www/index.html", "utf8");
           h = h.replace(/<link rel="stylesheet" href="([^"]+)">/g, function (m, p) {
@@ -40,7 +29,7 @@ jobs:
           });
           fs.writeFileSync("preview.html", h);
           console.log("preview.html " + fs.statSync("preview.html").size + " bytes");
-          EOF
+          INLINE
           node inline.js
       - name: Upload preview
         continue-on-error: true
@@ -53,18 +42,30 @@ jobs:
           sed -i -E 's/(var APP_VERSION="[^" ]*)( build [0-9]+)?"/\1 build ${{ github.run_number }}"/' www/index.html
           grep -n "var APP_VERSION" www/index.html
       - run: npm install
-      - run: npx cap add android
+      - name: Add or sync the Android platform
+        run: |
+          if [ -d android ]; then npx cap sync android; else npx cap add android; fi
       - name: Raise versionCode every build
         run: |
-          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/" android/app/build.gradle
           grep -n "versionCode" android/app/build.gradle
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-      - name: Sign with our own key and show the key fingerprint
+      - name: Commit the Android project and the lockfile
         run: |
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out notes-build-${{ github.run_number }}.apk android/app/build/outputs/apk/debug/app-debug.apk
-          $BT/apksigner verify --print-certs notes-build-${{ github.run_number }}.apk
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A android
+          git add package-lock.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+          else
+            git commit -m "Update Android project and lockfile (build ${{ github.run_number }})"
+            git push
+          fi
+      - name: Build the APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk notes-build-${{ github.run_number }}.apk
       - uses: actions/upload-artifact@v4
         with:
           name: notes-apk-${{ github.run_number }}
