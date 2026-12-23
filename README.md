@@ -6,15 +6,15 @@ No account. No sync. No tracking. Your notes stay on your phone.
 
 ## Screenshots
 
-> 📸 **1. Home**:image/<img width="780" height="1688" alt="74849" src="https://github.com/user-attachments/assets/dbb9727c-172f-4722-9c10-88f5aa02bf10" />
+![Inkless home screen](https://github.com/user-attachments/assets/dbb9727c-172f-4722-9c10-88f5aa02bf10)
 
-> 📸 **2. Folders**:image<img width="780" height="1688" alt="74850" src="https://github.com/user-attachments/assets/cf6b2df8-ba8c-4bb4-bb48-9996716463a6" />
+![Folders](https://github.com/user-attachments/assets/cf6b2df8-ba8c-4bb4-bb48-9996716463a6)
 
-> 📸 **3. Editor**:image<img width="780" height="1688" alt="74851" src="https://github.com/user-attachments/assets/debcb951-3fa0-4d12-a9b0-c5bc4477db9a" />
+![Note editor](https://github.com/user-attachments/assets/debcb951-3fa0-4d12-a9b0-c5bc4477db9a)
 
-> 📸 **4. Dark mode**:image<img width="780" height="1688" alt="74852" src="https://github.com/user-attachments/assets/abdda6dc-4d52-47e2-ae88-6b80a430892d" />
+![Dark mode](https://github.com/user-attachments/assets/abdda6dc-4d52-47e2-ae88-6b80a430892d)
 
-> 📸 **5. Graph**: graph<img width="780" height="1688" alt="74853" src="https://github.com/user-attachments/assets/480641e9-fe7d-444a-96e1-e92c8fd1ab8d" />
+![Graph view](https://github.com/user-attachments/assets/480641e9-fe7d-444a-96e1-e92c8fd1ab8d)
 
 
 
