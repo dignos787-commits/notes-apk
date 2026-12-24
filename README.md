@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="120" alt="Inkless icon">
+</p>
+
 # Inkless
 
 **A simple, offline notes app for Android.**
@@ -6,17 +10,19 @@ No account. No sync. No tracking. Your notes stay on your phone.
 
 ## Screenshots
 
-![Inkless home screen](https://github.com/user-attachments/assets/dbb9727c-172f-4722-9c10-88f5aa02bf10)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/dbb9727c-172f-4722-9c10-88f5aa02bf10" width="45%" alt="Home screen">
+  <img src="https://github.com/user-attachments/assets/cf6b2df8-ba8c-4bb4-bb48-9996716463a6" width="45%" alt="Folders">
+</p>
 
-![Folders](https://github.com/user-attachments/assets/cf6b2df8-ba8c-4bb4-bb48-9996716463a6)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/debcb951-3fa0-4d12-a9b0-c5bc4477db9a" width="45%" alt="Note editor">
+  <img src="https://github.com/user-attachments/assets/abdda6dc-4d52-47e2-ae88-6b80a430892d" width="45%" alt="Dark mode">
+</p>
 
-![Note editor](https://github.com/user-attachments/assets/debcb951-3fa0-4d12-a9b0-c5bc4477db9a)
-
-![Dark mode](https://github.com/user-attachments/assets/abdda6dc-4d52-47e2-ae88-6b80a430892d)
-
-![Graph view](https://github.com/user-attachments/assets/480641e9-fe7d-444a-96e1-e92c8fd1ab8d)
-
-
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/480641e9-fe7d-444a-96e1-e92c8fd1ab8d" width="45%" alt="Graph view">
+</p>
 
 ## What is Inkless?
 
