@@ -19,21 +19,8 @@ try{
   document.documentElement.setAttribute("data-theme",(_t==="dark"||_t==="light")?_t:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 }catch(e){}
 </script>
-<style id="launch-style">
-#launch{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#e7eef6;transition:opacity .3s ease;will-change:opacity}
-html[data-theme="dark"] #launch{background:#0a0e14}
-#launch.out{opacity:0;pointer-events:none}
-.lm{display:flex;flex-direction:column;align-items:center;gap:15px;opacity:0;transform:scale(.94);animation:lmIn .34s cubic-bezier(.22,.61,.36,1) .02s forwards}
-.lm-dot{width:47px;height:47px;border-radius:50%;background:#1E9CE8}
-.lm-note{position:relative;width:43px;height:120px;border-radius:13px;background:#1E9CE8;overflow:hidden}
-.lm-fold{position:absolute;right:0;bottom:0;width:23px;height:23px;background:linear-gradient(135deg,#d6e6fa 0%,#a9cdf0 100%);clip-path:polygon(100% 0,100% 100%,0 100%);transform:scale(0);transform-origin:100% 100%;animation:lmFold .42s cubic-bezier(.34,1.32,.5,1) .42s forwards}
-@keyframes lmIn{to{opacity:1;transform:scale(1)}}
-@keyframes lmFold{to{transform:scale(1)}}
-@media (prefers-reduced-motion: reduce){.lm{animation:none;opacity:1;transform:none}.lm-fold{animation:none;transform:scale(1)}}
-</style>
 </head>
 <body>
-<div id="launch" aria-hidden="true"><div class="lm"><div class="lm-dot"></div><div class="lm-note"><div class="lm-fold"></div></div></div></div>
 <nav class="rail" aria-label="Sections">
   <button class="ri on" id="navHome" aria-label="Notes" title="Notes">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="4.5"/><path d="M7.5 9.5h9M7.5 13.5h6"/></svg>
@@ -1016,23 +1003,6 @@ html[data-theme="dark"] #launch{background:#0a0e14}
     }
   }
   syncSeg();
-})();
-</script>
-<script id="launch-js">
-(function(){
-  var el=document.getElementById('launch');
-  if(!el) return;
-  var gone=false;
-  function hide(){
-    if(gone) return; gone=true;
-    el.classList.add('out');
-    setTimeout(function(){ if(el&&el.parentNode) el.parentNode.removeChild(el); },340);
-  }
-  function ready(){ return !document.documentElement.classList.contains('boot'); }
-  setTimeout(function(){
-    if(ready()) return hide();
-    var n=0,t=setInterval(function(){ n++; if(ready()||n>18){ clearInterval(t); hide(); } },100);
-  },950);
 })();
 </script>
 </body>
