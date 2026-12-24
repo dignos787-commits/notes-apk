@@ -311,7 +311,7 @@ try{
     if(ch)lkSave();
   }
   window.lkOf=lkOf;window.lkList=lkList;window.lkLink=lkLink;window.lkUnlink=lkUnlink;window.lkFind=lkFind;window.lkPrune=lkPrune;
-  try{lkPrune();}catch(e){}
+  try{if(window.__bootReady)lkPrune();}catch(e){}
 
   var CHAIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 13.4a3.6 3.6 0 0 0 5.1 0l2.6-2.6a3.6 3.6 0 1 0-5.1-5.1l-1.2 1.2"/><path d="M13.4 10.6a3.6 3.6 0 0 0-5.1 0l-2.6 2.6a3.6 3.6 0 1 0 5.1 5.1l1.2-1.2"/></svg>';
   var NOTEICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.9h6.9l4.5 4.5v11.7a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V6.3a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M13.4 3.9v4.6h4.6"/></svg>';
