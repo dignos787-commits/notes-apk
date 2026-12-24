@@ -47,6 +47,27 @@ jobs:
           if [ -d android ]; then npx cap sync android; else npx cap add android; fi
       - name: Generate app icons and splash screens
         run: npx --yes @capacitor/assets generate --android
+
+      - name: Full-bleed background and sharp adaptive icon
+        run: |
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/values android/app/src/main/res/mipmap-anydpi-v26
+          cp assets/icon-foreground.png android/app/src/main/res/drawable/ic_inkless_fg.png
+          cat > android/app/src/main/res/values/ic_launcher_background.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#FFFFFF</color>
+          </resources>
+          XML
+          for f in ic_launcher ic_launcher_round; do
+            cat > android/app/src/main/res/mipmap-anydpi-v26/$f.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background" />
+              <foreground android:drawable="@drawable/ic_inkless_fg" />
+          </adaptive-icon>
+          XML
+          done
+          echo "adaptive icon written"
       - name: Raise versionCode every build
         run: |
           sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/" android/app/build.gradle
