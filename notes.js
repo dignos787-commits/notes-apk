@@ -156,7 +156,9 @@ function render(){
   }
   var base=q?notes:inNotes(curFolder);
   var f=base.filter(function(n){return !q||hay(n).indexOf(q)>-1;});
-  f.sort(function(a,b){return b.updated-a.updated;});
+  var sm=window.sortMode||"custom";
+  if(sm==="created")f.sort(function(a,b){return (b.created||b.updated)-(a.created||a.updated);});
+  else if(sm==="modified")f.sort(function(a,b){return b.updated-a.updated;});
   var fl=q?folders.filter(function(x){return x.name.toLowerCase().indexOf(q)>-1;}).sort(byName):kids(curFolder);
   if(fl.length){
     var hr=document.createElement("div");hr.className="sect";
@@ -199,7 +201,7 @@ function closeEd(keep){
   if(keep&&(t||b.trim())){
     var changed=i<0||notes[i].title!==t||notes[i].body!==b||notes[i].color!==cur.color||notes[i].pinned!==cur.pinned||(notes[i].folder||"")!==(cur.folder||"");
     var movedTo=(i>-1&&(notes[i].folder||"")!==(cur.folder||""))?(cur.folder?(folderById(cur.folder)||{name:"Home"}).name:"Home"):null;
-    var o={id:cur.id,title:t,body:b,color:cur.color,pinned:cur.pinned,folder:cur.folder||"",updated:changed?Date.now():notes[i].updated};
+    var o={id:cur.id,title:t,body:b,color:cur.color,pinned:cur.pinned,folder:cur.folder||"",updated:changed?Date.now():notes[i].updated,created:(i>-1&&notes[i].created)?notes[i].created:Date.now()};
     if(i<0)notes.push(o);else notes[i]=o;
     if(movedTo)setTimeout(function(){toast("Moved to "+movedTo+".");},60);
   }else if(i>-1){notes.splice(i,1);}
