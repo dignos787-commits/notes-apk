@@ -142,6 +142,26 @@ function chromeBar(){
   if(isT&&$("srow").classList.contains("exp")){$("srow").classList.remove("exp");$("q").value="";}
   if(!isT&&!searching){drawPath();$("path").style.display=inF?"flex":"none";}
 }
+
+/* two rows of folders, then Show more / Show less */
+var foldOpen=false;
+function foldClamp(fg,fm){
+  var k=fg.children,n=k.length;
+  if(!n){fm.style.display="none";return;}
+  var top0=k[0].offsetTop,h0=k[0].offsetHeight,cols=0;
+  for(var i=0;i<n;i++){if(k[i].offsetTop===top0)cols++;else break;}
+  if(!cols)cols=4;
+  var rows=Math.ceil(n/cols);
+  if(rows<=2){fm.style.display="none";fg.style.maxHeight="none";return;}
+  var clampH=Math.round(2*(h0+10)-10);
+  fm.style.display="flex";
+  function paint(){
+    if(foldOpen){fg.style.maxHeight=(fg.scrollHeight+4)+"px";fm.firstChild.textContent="Show less";fm.classList.add("up");}
+    else{fg.style.maxHeight=clampH+"px";fm.firstChild.textContent="Show more";fm.classList.remove("up");}
+  }
+  fm.onclick=function(){foldOpen=!foldOpen;paint();};
+  fg.style.transition="none";paint();void fg.offsetHeight;fg.style.transition="";
+}
 function render(){
   if(curFolder&&!folderById(curFolder)){curFolder="";stack=[""];}
   var q=$("q").value.trim().toLowerCase(),root=$("list");
@@ -165,10 +185,15 @@ function render(){
     var h=document.createElement("h2");h.textContent="Folders";
     var mg=document.createElement("button");mg.className="sectlink";mg.textContent="Manage";mg.onclick=openFDash;
     hr.appendChild(h);hr.appendChild(mg);root.appendChild(hr);
+    var fw=document.createElement("div");fw.className="fwrap";
     var fg=document.createElement("div");fg.className="fgrid";
     var fr=document.createDocumentFragment();
     fl.forEach(function(x){fr.appendChild(folderCard(x,!!q));});
-    fg.appendChild(fr);root.appendChild(fg);
+    fg.appendChild(fr);fw.appendChild(fg);
+    var fm=document.createElement("button");fm.className="foldtoggle";fm.type="button";
+    fm.innerHTML='<span>Show more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>';
+    fw.appendChild(fm);root.appendChild(fw);
+    foldClamp(fg,fm);
   }
   var pins=f.filter(function(n){return n.pinned;}),oth=f.filter(function(n){return !n.pinned;});
   listSentinel();
